@@ -1,0 +1,731 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dandenong Clean Round</title><meta name="theme-color" content="#0A7C94"><meta name="description" content="Cleaning scope, shifts and reports for the Dandenong cleaning crew."><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Clean Round"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+#authov{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--bg);padding:0 16px 40px}#authov .wrap{padding-bottom:24px}#authc{position:relative;overflow:hidden;margin-top:14px;padding:22px 18px;border-radius:24px}#authc::before{content:"";position:absolute;top:-26px;right:-46px;width:170px;height:78px;border-radius:40px;background:linear-gradient(120deg,#0A7C94,#1BB7CB 60%,#7FE0EC);transform:rotate(-14deg);opacity:.9;pointer-events:none}#authc>*{position:relative}#authc h2{font-size:26px;letter-spacing:-.02em;margin-top:6px}#authc .lgrow .link{min-height:44px}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: dark header with hazard stripe, shift card, five views, fixed bottom tab bar; one column, max 760px */
+:root{--bg:#F3FAFB;--surface:#FFFFFF;--ink:#0E2A33;--ink2:#52707A;--line:#D7E8EC;--accent:#0A7C94;--accent-ink:#FFFFFF;--tint:#E1F4F7;--yellow:#F5C518;--ok:#168A5B;--ok-bg:#CFF0E0;--warn:#9A5B00;--warn-bg:#FFE9B8;--bad:#C0392B;--shadow:0 1px 2px rgba(10,60,75,.06),0 10px 24px rgba(10,60,75,.08);--font-head:'Space Grotesk',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A1F;--surface:#13252C;--ink:#E6F3F6;--ink2:#9DB8C0;--line:#24404A;--accent:#4FD1E3;--accent-ink:#04222A;--tint:#173540;--ok:#5CD6A0;--ok-bg:#1B4D3A;--warn:#F2C25B;--warn-bg:#5A4513;--bad:#FF8F7E;--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1A1F;--surface:#13252C;--ink:#E6F3F6;--ink2:#9DB8C0;--line:#24404A;--accent:#4FD1E3;--accent-ink:#04222A;--tint:#173540;--ok:#5CD6A0;--ok-bg:#1B4D3A;--warn:#F2C25B;--warn-bg:#5A4513;--bad:#FF8F7E;--shadow:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--font-body);margin:0;padding-block:0 104px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto}
+header{position:relative;margin-top:12px;padding:16px 16px 26px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#131D29,#27405C);color:#fff;border-radius:20px;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(-45deg,#F2B705 0 10px,#131D29 10px 20px)}
+header .brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:40px;height:40px;flex:none}
+h1{font:700 21px/1.1 var(--font-head);margin:0;letter-spacing:-.01em;color:#fff}
+h2{font:700 19px/1.2 var(--font-head);margin:0}
+h3{font:600 14px/1.3 var(--font-head);margin:0}
+.sub{color:var(--ink2);font-size:13px}
+header .sub{color:rgba(255,255,255,.72)}
+.lab{font:600 12px var(--font-head);letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:18px 2px 8px}
+button,input,select,textarea{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer}
+.btn:hover{border-color:var(--ink2)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.stop{background:#B3321F;color:#fff;border-color:#B3321F;font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.who{display:flex;align-items:center;gap:8px;flex:none;max-width:48%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;min-height:46px;padding:0 14px 0 6px;cursor:pointer}
+.who span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:34px;height:34px;flex:none;border-radius:50%;background:var(--yellow);color:#18222E;display:grid;place-items:center;font:700 16px var(--font-head)}
+input[type=text],input[type=email],input[type=date],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:46px;padding:8px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+label.f{display:block;font-size:13px;color:var(--ink2);margin:12px 0 4px}
+#shift{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+#shift .on{display:flex;align-items:center;gap:10px}
+#shift b{font-family:var(--font-head)}
+#shift.onshift{background:linear-gradient(135deg,#143826,#1F5C3E);color:#fff;border-color:transparent}
+#shift.onshift .sub{color:rgba(255,255,255,.78)}
+#shift.onshift .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.38)}
+#shift.onshift .btn.stop{background:#B3321F;border-color:#B3321F}
+.clock{font:700 26px var(--font-head);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.live{width:11px;height:11px;border-radius:50%;background:#7CF0A6}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.card+.card{margin-top:12px}
+.hello{margin:20px 2px 0}
+.hello h2{font-size:27px;letter-spacing:-.01em}
+.bcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.bc{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;min-height:66px;cursor:pointer;box-shadow:var(--shadow)}
+.bc:hover{border-color:var(--accent)}
+.bc.sel{border-color:var(--accent);background:var(--tint)}
+.bc b{display:block;font:600 15px var(--font-head)}
+.bc small{color:var(--ink2);font-size:12.5px}
+.ring{width:44px;height:44px;flex:none}
+.stage{position:relative;overflow:hidden;border-radius:16px;background:#8F969D;margin-top:10px}
+svg.td{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;user-select:none}
+.hint{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);font-size:12.5px;color:#fff;background:rgba(18,28,40,.68);padding:4px 10px;border-radius:999px;pointer-events:none}
+.td .g{cursor:pointer}
+.td .nogo{pointer-events:none}
+.td .roof{stroke:rgba(15,25,40,.38);stroke-width:.8}
+.td .wall{stroke:rgba(15,25,40,.3);stroke-width:.6}
+.td .shade{fill:#0B1522;opacity:.17;pointer-events:none}
+.td .g:hover .roof{filter:brightness(1.13)}
+.td .g.mine .roof{stroke:#fff;stroke-width:2.6}
+.td .g.sel .roof{stroke:#F2B705;stroke-width:4}
+.td .g:focus,.td .g:focus-visible{outline:none}
+.td .g:focus-visible .roof{stroke:#F2B705;stroke-width:4}
+.td text{font:600 11px var(--font-body);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.td .gt rect{fill:#F2B705;stroke:#18222E;stroke-width:1.6}
+.td .gt text{fill:#18222E;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.td .pl{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4));pointer-events:none}
+.td .pl rect,.td .pl circle{fill:#fff;stroke:rgba(15,25,40,.35);stroke-width:1.2}
+.td .pl text{fill:#18222E;font-size:15px;font-weight:700}
+.td .pl.sm text{font-size:11.5px;font-weight:600}
+.td .pl.p rect,.td .pl.p circle{fill:#F6C453}
+.td .pl.d rect,.td .pl.d circle{fill:#5DB37E}
+.td .pl.m rect{stroke:#18222E;stroke-width:2.6}
+.td text.d{font-size:10px;font-weight:500;fill:#fff;paint-order:stroke;stroke:rgba(20,30,40,.6);stroke-width:3px;stroke-linejoin:round}
+.ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:22px;height:14px;border-radius:7px;border:1.5px solid #6B7480;background:#fff}
+.sw.p{background:#F6C453}.sw.d{background:#5DB37E}
+.sw.m{border:2.5px solid #18222E}
+.line{width:22px;height:0;border-top:4px solid var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.chip.part .dot{background:var(--warn)}.chip.done .dot{background:var(--ok)}
+.chip.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip small{opacity:.75}
+.dhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pill{font-size:13px;color:var(--ink2)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3E9A64,#2E7D4F);width:0;border-radius:5px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;min-height:42px;padding:0 16px;cursor:pointer;font-size:14px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.period{font-size:13px;color:var(--ink2);margin:8px 2px 2px}
+.sec{margin-top:16px}
+.sechead{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:2px solid var(--yellow);padding-bottom:4px}
+.link{border:0;background:none;color:var(--accent);cursor:pointer;font-size:13px;min-height:40px;padding:0 4px}
+.task{display:flex;gap:14px;align-items:flex-start;min-height:52px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.task input{-webkit-appearance:none;appearance:none;width:28px;height:28px;margin:0;flex:none;border:2px solid var(--ink2);border-radius:9px;background:var(--surface);cursor:pointer}
+.task input:checked{background:var(--ok) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/19px no-repeat;border-color:var(--ok)}
+.task input:disabled{opacity:.5;cursor:default}
+.task span{flex:1;min-width:0;overflow-wrap:anywhere;padding-top:2px}
+.task.done span{color:var(--ink2);text-decoration:line-through}
+.task em{font-style:normal;font-size:12px;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.note,.foot{font-size:13px;color:var(--ink2);margin-top:10px}
+.empty{padding:18px 0;color:var(--ink2)}
+.datebar{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.datebar input{width:auto;flex:1;min-width:0}
+#save{font-size:12px;color:var(--ink2);margin-top:12px}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.banner{padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--ink);font-size:14px;margin-top:12px}
+.rep{border-top:1px solid var(--line);padding:12px 0}
+.rep:first-child{border-top:0}
+.rep .meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.rep p{margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.rep img{display:block;max-width:100%;width:140px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.rep img.big{width:100%;cursor:zoom-out}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;background:var(--warn-bg);color:var(--warn);font-weight:600}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .t{font-variant-numeric:tabular-nums;font-weight:600}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent);min-height:36px;display:flex;align-items:center}
+details ul{margin:4px 0 8px;padding-left:20px}
+.phbox img{display:block;max-width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line)}
+.prev{display:flex;gap:10px;align-items:center;margin-top:8px}
+.prev img{width:96px;border-radius:10px;border:1px solid var(--line)}
+.inv .linkbox{display:flex;gap:8px;margin-top:12px}
+.inv .linkbox input{min-width:0;flex:1;font-size:13px}
+.inv textarea{margin-top:12px;min-height:150px;font-size:13px}
+.steps{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:5px 0}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:#18222E;font:700 13px/24px var(--font-head);text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(20,30,45,.08);padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+nav .in{max-width:760px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:transparent;border-radius:14px;min-height:56px;cursor:pointer;font-size:11.5px;font-weight:500;color:var(--ink2)}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--accent);background:var(--tint);font-weight:600}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}.live{animation:pulse 1.6s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,240,166,.7)}70%,100%{box-shadow:0 0 0 9px rgba(124,240,166,0)}}}
+
+/* design pass: softer page, hero map, compact shift card, centred sign in */
+body{background:radial-gradient(900px 340px at 50% -140px,rgba(242,183,5,.16),transparent 70%),var(--bg);background-attachment:fixed}
+header{padding:14px 14px 24px;border-radius:22px;box-shadow:0 10px 26px rgba(19,29,41,.28)}
+h1{font-size:19px}
+.logo{width:38px;height:38px}
+.btn.block{width:100%}
+.ctl .btn.block+.btn.block{margin-top:0}
+.card{border-radius:20px}
+.mapcard{padding:0;overflow:hidden;margin-top:14px}
+.mapcard .stage{margin:0;border-radius:0}
+.ctl.mini{padding:10px 12px 12px;margin:0;gap:6px}
+.ctl.mini .btn{min-height:40px;padding:0 12px;font-size:13.5px;border-radius:999px;flex:1 1 auto}
+#mywrap .lab{margin-top:20px}
+details.key{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:2px 14px 12px}
+details.key summary{min-height:44px;font-weight:600}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chips.scroll .chip{flex:none}
+#shift{padding:10px 14px;border-radius:20px}
+#shift .on{flex:1;min-width:0}
+#shift .on>div{flex:1;min-width:0}
+#shift.onshift{flex-wrap:nowrap}
+#shift.onshift .btn{flex:none;min-height:42px;padding:0 14px}
+.clock{font-size:24px}
+.hello{margin:22px 4px 0}
+.hello h2{font-size:30px;letter-spacing:-.02em}
+#gate{margin-top:18px;padding:22px 18px;border-radius:24px}
+#gate h2{font-size:26px;letter-spacing:-.02em}
+#gate input{min-height:52px;font-size:16px}
+#gate .btn{min-height:52px;font-size:16px;margin-top:6px}
+#gate .ctl{flex-direction:column;align-items:stretch}
+.bc{border-radius:18px}
+.bc.sel{box-shadow:0 0 0 2px var(--accent) inset,var(--shadow)}
+.sechead h3{font-size:15px}
+.task:active{background:var(--tint)}
+@media(prefers-reduced-motion:no-preference){.task input:checked{animation:pop .22s ease-out}@keyframes pop{50%{transform:scale(1.18)}}}
+
+nav button{position:relative}
+.badge{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;height:18px;border-radius:9px;background:#C62828;color:#fff;font:700 11px/18px var(--font-body);font-style:normal;text-align:center;padding:0 5px;box-shadow:0 0 0 2px var(--surface)}
+#zi,#zo{flex:0 0 52px;font-size:22px;line-height:1;padding:0}
+#acc .row .btn{min-height:40px;padding:0 14px;font-size:13.5px}
+#acc .ctl{margin-top:12px}
+
+/* fresh teal theme: clean and bright */
+body{background:radial-gradient(900px 360px at 50% -150px,rgba(27,183,203,.2),transparent 70%),var(--bg);background-attachment:fixed}
+header{background:linear-gradient(135deg,#0A7C94,#1BB7CB);box-shadow:0 12px 28px rgba(10,124,148,.28)}
+header::after{content:"";position:absolute;inset:0;height:auto;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='140' viewBox='0 0 300 140' fill='none' stroke='white' stroke-opacity='.55' stroke-width='2'%3E%3Ccircle cx='250' cy='38' r='26'/%3E%3Ccircle cx='282' cy='96' r='12'/%3E%3Ccircle cx='206' cy='104' r='8'/%3E%3Ccircle cx='160' cy='22' r='6'/%3E%3C/svg%3E") right top/300px 140px no-repeat;opacity:.45}
+header>*{position:relative;z-index:1}
+header .sub{color:rgba(255,255,255,.88)}
+.av{background:#FFFFFF;color:#0A7C94}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sechead{border-bottom-color:var(--accent)}
+.steps li::before{background:var(--accent);color:var(--accent-ink)}
+#shift.onshift{background:linear-gradient(135deg,#0E8A5F,#22B67F)}
+.btn.pri{box-shadow:0 6px 14px rgba(10,124,148,.25)}
+.card{border-color:var(--line)}
+.hello h2{color:var(--ink)}
+.stage{background:#9CB1B8}
+.herowrap{margin:-6px -6px 14px}
+.herosvg{display:block;width:100%;height:auto;border-radius:18px}
+@media (prefers-color-scheme:dark){.btn.pri{box-shadow:none}}
+
+/* login: clean card, underline fields */
+#gate{position:relative;overflow:hidden}
+#gate::before{content:"";position:absolute;top:-26px;right:-46px;width:170px;height:78px;border-radius:40px;background:linear-gradient(120deg,#0A7C94,#1BB7CB 60%,#7FE0EC);transform:rotate(-14deg);opacity:.9;pointer-events:none}
+#gate>*{position:relative}
+#gate h2{margin-top:6px}
+.uf{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line);margin:14px 0 4px;padding:4px 2px}
+.uf:focus-within{border-bottom-color:var(--accent)}
+.uf svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ink2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uf input{border:0;background:transparent;box-shadow:none;outline:0;flex:1;min-width:0;min-height:48px;font-size:16px;color:var(--ink);padding:0}
+.lgrow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}
+.lgrow .note{flex:1;margin:0;font-size:13px}
+.lgbtn{border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink);font:700 17px var(--font-head);min-height:52px;padding:0 34px;border-radius:26px 26px 4px 26px;box-shadow:0 8px 16px rgba(10,124,148,.25)}
+.lgbtn:disabled{opacity:.6}
+.delrow{text-align:right;margin:-6px 0 12px}
+.bad{color:var(--bad)}
+.admbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+</style>
+<div class="wrap">
+<header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="rgba(255,255,255,.22)"/><path d="M20 8l2.6 7.4L30 18l-7.4 2.6L20 28l-2.6-7.4L10 18l7.4-2.6z" fill="#fff"/><circle cx="29" cy="11" r="3" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="11" cy="29" r="2.2" fill="none" stroke="#fff" stroke-width="1.6"/></svg><div><h1>Dandenong Clean Round</h1><div class="sub" id="sub">Cleaning scope, shifts and reports</div></div></div><button class="who" id="who" hidden></button></header>
+<div id="gate" class="card" style="margin-top:14px"><p>Connecting…</p></div>
+<div id="appv" hidden>
+ <div id="shift"></div>
+ <div id="ro" class="banner" hidden>Your changes may not be saving. Check your internet and reload.</div>
+ <section id="v-site">
+  <div class="hello"><div class="sub" id="hdate"></div><h2 id="hello"></h2></div>
+  <div class="card mapcard">
+   <div class="stage"><svg class="td" id="td" viewBox="0 0 760 600" role="group" aria-label="3D model of the site. Buildings with cleaning tasks are buttons."><g id="scene"></g><polyline id="trail" points="" fill="none" stroke="#F2B705" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 6" pointer-events="none"/><g id="walker" hidden pointer-events="none"><ellipse cx="0" cy="1" rx="8" ry="3" fill="rgba(0,0,0,.3)"/><line id="lg1" x1="-2" y1="-11" x2="-1" y2="0" stroke="#1E2A38" stroke-width="3.6" stroke-linecap="round"/><line id="lg2" x1="2" y1="-11" x2="1" y2="0" stroke="#1E2A38" stroke-width="3.6" stroke-linecap="round"/><line id="ar1" x1="-6" y1="-21" x2="-6" y2="-12" stroke="#E27A0C" stroke-width="3.2" stroke-linecap="round"/><line id="ar2" x1="6" y1="-21" x2="6" y2="-12" stroke="#E27A0C" stroke-width="3.2" stroke-linecap="round"/><rect x="-6" y="-25" width="12" height="16" rx="3.5" fill="#F28C0F"/><rect x="-6" y="-20" width="12" height="2" fill="#fff" opacity=".92"/><rect x="-6" y="-15" width="12" height="2" fill="#fff" opacity=".92"/><circle cx="0" cy="-30" r="5" fill="#E8B796"/><path d="M-5.8 -31 a5.8 5.8 0 0 1 11.6 0z" fill="#F2B705"/><rect x="-7.4" y="-31.6" width="14.8" height="2" rx="1" fill="#F2B705"/></g></svg><div class="hint" id="hint"></div></div>
+   <div class="ctl mini"><button class="btn" id="zo" aria-label="Zoom out">&minus;</button><button class="btn" id="zi" aria-label="Zoom in">+</button><button class="btn" id="rl" aria-label="Turn left">&larr; Turn</button><button class="btn" id="rr" aria-label="Turn right">Turn &rarr;</button><button class="btn" id="rz">Reset view</button><button class="btn" id="rp">Plan view</button></div>
+   </div>
+  <div id="mywrap"><div class="lab" id="mylab">Your buildings</div><div class="bcs" id="mycards"></div></div>
+  <div class="lab" id="othlab">Other buildings</div>
+  <div class="chips" id="chips" role="group" aria-label="Other buildings"></div>
+  <details class="key"><summary>Map key and notes</summary><div class="legend"><span><i class="sw m"></i>Your buildings</span><span><i class="sw"></i>No ticks today</span><span><i class="sw p"></i>Some daily done</span><span><i class="sw d"></i>All daily done</span><span><i class="line"></i>Walk on yellow-line walkways only</span></div>
+   <div class="foot">The model is drawn from the site plan and aerial photo. Heights and colours are only for show. The walking figure is a guide, not the official route.</div>
+   </details>
+ </section>
+ <section id="v-check" hidden>
+  <div class="card">
+   <div class="datebar"><button class="btn" id="prev" aria-label="Previous day">&larr;</button><input type="date" id="day" aria-label="Date"><button class="btn" id="next" aria-label="Next day">&rarr;</button><button class="btn" id="today">Today</button></div>
+   <div id="detail" aria-live="polite"></div>
+   <div id="save"></div>
+  </div>
+ </section>
+ <section id="v-report" hidden>
+  <div class="card">
+   <h2>Report a problem</h2>
+   <label class="f" for="rb">Building</label><select id="rb"></select>
+   <label class="f" for="rto">Send to</label><select id="rto"><option value="">Supervisor only</option></select><div class="note">Pick a person to send this report straight to them. They will see it under "For you".</div>
+   <label class="f" for="rt">What happened?</label><textarea id="rt" placeholder="For example: door lock broken, bin overflowing, spill in lunchroom"></textarea>
+   <div class="ctl"><button class="btn" id="cam">Take photo</button><button class="btn" id="gal">Choose photo</button></div>
+   <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rg" accept="image/*" hidden>
+   <div class="prev" id="prev2" hidden><img id="pimg" alt="Photo to send"><button class="link" id="prm">Remove photo</button></div>
+   <div class="err" id="re" role="alert"></div>
+   <div class="ctl"><button class="btn pri" id="send">Send report</button></div>
+  </div>
+  <div class="card" id="inboxc" hidden><h2>For you</h2><div id="inbox"></div></div>
+  <div class="card"><h2>Reports I sent</h2><div id="replist"></div></div>
+ </section>
+ <section id="v-team" hidden>
+  <div class="card"><h2>My submissions</h2><div id="subs"></div></div>
+  <div class="card"><h2>My shifts</h2><div id="mine"></div></div>
+ </section>
+ <section id="v-admin" hidden>
+  <div class="card" id="acc"></div>
+  <div class="card" id="cc" hidden><h2>Crew code</h2><div class="sub">Cleaners type this once when they create their account. You can change it any time. People already inside stay inside.</div><label class="f" for="cc-in">Code</label><input type="text" id="cc-in" maxlength="40" autocomplete="off" autocapitalize="off"><div class="ctl"><button class="btn pri" id="cc-save">Save code</button></div><div class="note" id="cc-note" role="status"></div></div>
+  <div class="card inv"><h2>Invite your crew</h2><div class="sub">Everyone opens the same link, makes an account with their own email, and types the crew code once. You do not add anyone by hand.</div>
+   <div class="linkbox"><input type="text" id="invu" readonly aria-label="App link"><button class="btn pri" id="invc">Copy link</button></div>
+   <ol class="steps"><li><span>Set the <b>crew code</b> in the card above.</span></li><li><span>Send the link and code (message below) to your cleaners.</span></li><li><span>They create an account, confirm their email, type the code, then tap their name. No need to add anyone.</span></li></ol>
+   <textarea id="invm" readonly aria-label="Message for the crew"></textarea>
+   <div class="ctl"><button class="btn" id="invmc">Copy message</button></div><div class="note" id="inve" role="status"></div></div>
+  <div class="card" id="rost"><h2>Crew and buildings</h2><div id="adm-roster"></div></div>
+  <div class="card"><h2>Signed-in accounts</h2><div id="adm-crew"></div></div>
+  <div class="card"><h2>On shift now</h2><div id="adm-on"></div></div>
+  <div class="card"><h2>Work and reports</h2><div class="chips" id="adm-p" role="group" aria-label="Filter by person"></div><div class="chips" id="adm-t" role="group" aria-label="Filter by type" style="margin-top:8px"></div><div id="adm-feed"></div></div>
+ </section>
+ <section id="v-prof" hidden>
+  <div class="card"><h2>My profile</h2>
+   <label class="f" for="pn">Name</label><input type="text" id="pn" maxlength="40">
+   <div class="err" id="pe" role="alert"></div>
+   <div class="ctl"><button class="btn pri" id="ps">Save name</button><button class="btn" id="pc">Close</button><button class="btn" id="po">Switch name</button><button class="btn" id="px">Log out of account</button></div>
+   <div class="note" id="pb"></div>
+  </div>
+ </section>
+ <nav aria-label="Sections"><div class="in" role="tablist">
+  <button role="tab" data-t="site"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1.5"/><path d="M14 9h5a1 1 0 0 1 1 1v11h-6M8 7h2M8 11h2M8 15h2"/></svg>Site</button>
+  <button role="tab" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></svg>Checklist</button>
+  <button role="tab" data-t="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>Reports<i class="badge" id="bdg" hidden></i></button>
+  <button role="tab" data-t="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+  <button role="tab" data-t="admin" id="admtab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Admin</button>
+ </div></nav>
+</div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>window.__HERO="<svg class=\"herosvg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"Cleaning supplies: mop and bucket, vacuum cleaner, spray bottle and cleaning chemical\"><defs><linearGradient id=\"hg\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#E4F6F9\"/><stop offset=\"1\" stop-color=\"#BDE8F0\"/></linearGradient></defs><rect width=\"400\" height=\"180\" rx=\"22\" fill=\"url(#hg)\"/><rect y=\"152\" width=\"400\" height=\"28\" fill=\"#A9DCE6\" opacity=\".55\"/><g fill=\"rgba(10,60,75,.14)\"><ellipse cx=\"70\" cy=\"156\" rx=\"40\" ry=\"5\"/><ellipse cx=\"170\" cy=\"156\" rx=\"40\" ry=\"5\"/><ellipse cx=\"264\" cy=\"152\" rx=\"26\" ry=\"4\"/><ellipse cx=\"309\" cy=\"156\" rx=\"22\" ry=\"4\"/><ellipse cx=\"361\" cy=\"156\" rx=\"22\" ry=\"4\"/></g><g stroke-linecap=\"round\" fill=\"none\"><line x1=\"82\" y1=\"96\" x2=\"124\" y2=\"22\" stroke=\"#B08957\" stroke-width=\"6\"/><path d=\"M76 84Q72 104 78 114M83 84Q81 106 85 116M90 84Q92 106 90 114M97 84Q103 102 99 112\" stroke=\"#E9EEF0\" stroke-width=\"6\"/><path d=\"M76 84Q72 104 78 114M90 84Q92 106 90 114\" stroke=\"#C5D0D5\" stroke-width=\"1.5\"/></g><path d=\"M38 102L102 102L94 150L46 150Z\" fill=\"#F5C518\"/><path d=\"M38 102L102 102L99 118L41 118Z\" fill=\"#FFD84D\"/><ellipse cx=\"70\" cy=\"102\" rx=\"32\" ry=\"7\" fill=\"#FFE27A\"/><ellipse cx=\"70\" cy=\"102\" rx=\"26\" ry=\"4.5\" fill=\"#7FD6E6\"/><path d=\"M40 104Q70 60 100 104\" fill=\"none\" stroke=\"#27404A\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"152\" r=\"4.5\" fill=\"#27404A\"/><circle cx=\"84\" cy=\"152\" r=\"4.5\" fill=\"#27404A\"/><path d=\"M205 112Q236 112 236 84Q236 58 262 54\" fill=\"none\" stroke=\"#27404A\" stroke-width=\"8\" stroke-linecap=\"round\"/><line x1=\"262\" y1=\"54\" x2=\"284\" y2=\"138\" stroke=\"#9AA7AD\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"258\" y=\"48\" width=\"18\" height=\"9\" rx=\"4\" fill=\"#27404A\" transform=\"rotate(-18 267 52)\"/><rect x=\"266\" y=\"138\" width=\"42\" height=\"11\" rx=\"5.5\" fill=\"#27404A\"/><rect x=\"140\" y=\"96\" width=\"66\" height=\"42\" rx=\"19\" fill=\"#0A7C94\"/><rect x=\"150\" y=\"85\" width=\"46\" height=\"15\" rx=\"7.5\" fill=\"#1BB7CB\"/><circle cx=\"164\" cy=\"116\" r=\"5.5\" fill=\"#F5C518\"/><rect x=\"176\" y=\"112\" width=\"20\" height=\"8\" rx=\"4\" fill=\"#BDE8F0\"/><circle cx=\"156\" cy=\"141\" r=\"10\" fill=\"#27404A\"/><circle cx=\"156\" cy=\"141\" r=\"3.5\" fill=\"#BDE8F0\"/><circle cx=\"192\" cy=\"141\" r=\"10\" fill=\"#27404A\"/><circle cx=\"192\" cy=\"141\" r=\"3.5\" fill=\"#BDE8F0\"/><rect x=\"294\" y=\"98\" width=\"34\" height=\"54\" rx=\"9\" fill=\"#3DBE7A\"/><rect x=\"299\" y=\"114\" width=\"24\" height=\"22\" rx=\"4\" fill=\"#fff\" opacity=\".88\"/><circle cx=\"311\" cy=\"125\" r=\"5\" fill=\"#3DBE7A\"/><rect x=\"303\" y=\"86\" width=\"16\" height=\"14\" rx=\"3\" fill=\"#F2F5F6\"/><rect x=\"296\" y=\"72\" width=\"36\" height=\"16\" rx=\"6\" fill=\"#27404A\"/><rect x=\"330\" y=\"76\" width=\"12\" height=\"6\" rx=\"3\" fill=\"#27404A\"/><path d=\"M302 88L297 102\" stroke=\"#27404A\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"346\" y=\"94\" width=\"34\" height=\"58\" rx=\"8\" fill=\"#2F7FD6\"/><rect x=\"354\" y=\"80\" width=\"18\" height=\"15\" rx=\"3\" fill=\"#F5C518\"/><rect x=\"351\" y=\"110\" width=\"28\" height=\"28\" rx=\"4\" fill=\"#fff\"/><path d=\"M365 114L374 132L356 132Z\" fill=\"#F28C0F\"/><rect x=\"364\" y=\"120\" width=\"2\" height=\"6\" fill=\"#fff\"/><circle cx=\"365\" cy=\"129\" r=\"1.2\" fill=\"#fff\"/><g fill=\"rgba(255,255,255,.55)\" stroke=\"#7FD6E6\" stroke-width=\"2\"><circle cx=\"196\" cy=\"34\" r=\"15\"/><circle cx=\"236\" cy=\"20\" r=\"8\"/><circle cx=\"40\" cy=\"40\" r=\"10\"/><circle cx=\"150\" cy=\"56\" r=\"6\"/><circle cx=\"340\" cy=\"44\" r=\"13\"/><circle cx=\"382\" cy=\"22\" r=\"6\"/></g><g fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M189 30Q191 25 196 24\"/><path d=\"M335 40Q337 35 342 34\"/><path d=\"M36 36Q38 32 42 32\"/></g><g fill=\"#fff\"><path d=\"M112 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z\"/><path d=\"M276 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z\"/><path d=\"M372 64l2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/></g></svg>";</script>
+<script src="pwa.js"></script>
+<script>
+const DATA=[{"name":"Building 2 – Lunchroom","sections":[{"name":"LUNCHROOM - B2","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Clean Interior / Exterior of all Fridges","f":"Monthly"},{"t":"Abrasive clean stainless-steel sink","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"CHANGEROOMS – Amenities Building 2.2 & 2.3","tasks":[{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Mop flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"}]}]},{"name":"Building 3","sections":[{"name":"FIRST AID ROOM – Building 3","tasks":[{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Renew bin liners","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"}]},{"name":"TOILETS & CHANGEROOMS – Mens & Ladies & Disabled -  Building 3","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Mop tiled flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Machine scrub tiled flooring","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Clean Showers (Men x 4 Showers, Ladies x 2 Showers)","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"}]},{"name":"LUNCHROOM – Building 3","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Replenish dishwasher tablets/detergent","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Clean Water chiller / Dispenser units","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Clean Interior / Exterior of Microwave (6 Units)","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Non – Food contact surfaces including walls","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of all Fridges","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"Coffee Machines –Building 3","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"Building 3.2 – Portable","sections":[{"name":"KITCHEN- Portable 3.2","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Replenish dishwasher tablets/detergent","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Clean Water chiller / Dispenser units","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Renew bin liners","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive Clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of Fridge (1 units)","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"Coffee Machines –Building 3.2","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"Building 5","sections":[{"name":"LUNCHROOM – Building 5","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Replenish dishwasher tablets/detergent","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Clean Water chiller / Dispenser units","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Non – Food contact surfaces including walls","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Renew bin liners","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of all Fridges","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"KITCHEN- Building No 5","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Clean Water chiller / Dispenser units","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Renew bin liners","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Empty Fridge of any food items in container","f":"Friday Night"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of Fridge (2 Units)","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"},{"t":"Dish washer to be used for cleaning cycle","f":"Quarterly"},{"t":"Renew paper hand towel","f":"As Required"}]},{"name":"TOILETS & CHANGEROOMS – Men’s & Ladies & Disabled -  Building 5","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Mop tiled flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Machine scrub tiled flooring","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Clean the Showers","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"}]},{"name":"Coffee Machines –Building 5","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"Building 5.2","sections":[{"name":"ENTRANCE AREA / OFFICES - Building No 5.2","tasks":[{"t":"Dust all windowsills/ furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Vacuum Entrance / all carpet areas / Floor Mats","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Carpet Spot Clean","f":"As Required"},{"t":"Renew bin liners","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned","f":"Monthly"}]}]},{"name":"Building 10","sections":[{"name":"TOILETS & CHANGEROOM – Amenities Building 10","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Mop flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"}]}]},{"name":"Building 13","sections":[{"name":"ENTRANCE / OFFICES - Main Administration Building No 13","tasks":[{"t":"Dust all window sills/furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Vacuum all carpet areas / Floor Mats","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Carpet Spot Clean","f":"As Required"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"}]},{"name":"KITCHEN – Building No.13","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Clean Interior / Exterior of Microwave (2 Units)","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Non – Food contact surfaces including walls","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of Fridge (2 Units)","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"TOILETS – Mens & Ladies & Disabled - Building No 13","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Mop tiled flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Machine scrub tiled flooring","f":"Weekly"},{"t":"Clean the Showers","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"}]},{"name":"Coffee Machines – Building 13","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"Building 15","sections":[{"name":"OFFICES - Building No 15","tasks":[{"t":"Dust all window sills/ furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty all desk bins","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Vacuum all carpet areas / Floor mats","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Carpet Spot Clean","f":"As Required"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Windows to be cleaned inside","f":"Annually"}]},{"name":"TOILETS – Mens & Ladies & Disabled -  Buildings 1 & 15","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Mop tiled flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Machine scrub tiled flooring","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"},{"t":"Clean Exhaust fan covers","f":"Bi-annually"},{"t":"Clean Internal Skylight panel","f":"Bi-annually"}]},{"name":"KITCHEN – Building 15","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Clean Interior / Exterior of Microwave (2 Units)","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Non – Food contact surfaces including walls","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of Fridge (2 Units)","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"Coffee Machines –Building 15","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"Building 16","sections":[{"name":"ENTRANCE / RECEPTION AREA – Main Administration Building 16","tasks":[{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Dust and wipe reception desk/ furniture/window sills including Cabinets & computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside.","f":"Daily"},{"t":"Spot clean entry glass for finger marks.","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"}]},{"name":"OFFICES - Main Administration Building No 16","tasks":[{"t":"Dust all window sills/furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Vacuum all carpet areas / Floor Mats / Offices","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Empty all desk bins","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Boardroom 1 & 2 - Remove all rubbish, wipe down bench tops and cupboards (external)","f":"Daily"},{"t":"Carpet Spot Clean","f":"As Required"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"}]},{"name":"KITCHEN – Main Administration Building 16","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Clean Interior / Exterior of Microwave (2 Units)","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Non – Food contact surfaces including walls","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of Fridge (2 Units)","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"TOILETS – Mens & Ladies -  Main Administration Building No 16","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Mop tiled flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Machine scrub tiled flooring","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"}]},{"name":"Coffee Machines –Building 16","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"Building 21","sections":[{"name":"TOILETS & CHANGEROOMS – Portable Amenities Building 21","tasks":[{"t":"Clean and disinfect toilet bowl/toilet external/seats/ urinals and hand basins","f":"Daily"},{"t":"Urinals to be washed with warm water & sprayed with Biocidal Cleaner","f":"Daily"},{"t":"Rubbish bins to be emptied","f":"Daily"},{"t":"Replenish toilet paper, soap and paper handtowels","f":"Daily"},{"t":"Mop flooring","f":"Daily"},{"t":"Thoroughly clean mirrors","f":"Daily"},{"t":"Walls and doors to be cleaned","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Sanitary Disposal","f":"Monthly"}]},{"name":"LUNCHROOM – Portable Building 21","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Clean Interior / Exterior of all Fridges","f":"Monthly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]}]},{"name":"Building 21.1","sections":[{"name":"Portable office B21.1","tasks":[{"t":"Dust all windowsills/ furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Vacuum all carpet areas / Floor Mats","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Carpet Spot Clean","f":"As Required"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"}]},{"name":"Kitchenette B21.1","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Clean Interior / Exterior of all Fridges","f":"Monthly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Floor to be buffed","f":"Quarterly"}]}]},{"name":"Building 24","sections":[{"name":"OFFICES - Building No 24","tasks":[{"t":"Dust all window sills/ furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Vacuum all carpet areas / Floor Mats","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Windows to be cleaned inside","f":"Annually"}]},{"name":"KITCHEN- Building No 24","tasks":[{"t":"Wipe sink areas","f":"Daily"},{"t":"Distribute milk, sugar, coffee & tea","f":"Daily"},{"t":"Clean tea/coffee/sugar dispenser unit","f":"Daily"},{"t":"Bench tops and cupboards (external)","f":"Daily"},{"t":"Tables used as eating areas","f":"Daily"},{"t":"Replenish dishwasher tablets/detergent","f":"Daily"},{"t":"Vacuum hard floor","f":"Daily"},{"t":"Replenish paper hand towel","f":"Daily"},{"t":"Mop hard floor","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Clean Interior / Exterior of all Microwaves","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Abrasive clean stainless steel sink","f":"Monthly"},{"t":"Clean Interior / Exterior of Fridge","f":"Monthly"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Floor to be buffed","f":"Quarterly"}]},{"name":"Coffee Machines –Building 24","tasks":[{"t":"Run cleaning cycle, include swap over of milk frother & milk straw","f":"Daily"},{"t":"Top up water, coffee beans and chocolate","f":"Daily"},{"t":"Clean external surfaces of coffee machines","f":"Daily"},{"t":"Clean internal and external of milk fridges","f":"Daily"},{"t":"Report any breakdowns to site contact","f":"Daily"}]}]},{"name":"All Office - Portables","sections":[{"name":"OFFICES – Portables 1.1, 2, 2.1, 3.1, 3.2, 3.3, 4.1 (DOT), 5.3, 5.4, 3.4, 13.1 & Meeting room adjacent 3.2","tasks":[{"t":"Dust all window sills/furniture including desk, cabinets and computers.","f":"Daily"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Daily"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Daily"},{"t":"Vacuum all carpet areas / Floor Mats","f":"Daily"},{"t":"Spot Clean partition glass for finger marks","f":"Daily"},{"t":"Renew bin liners","f":"Daily"},{"t":"Carpet Spot Clean","f":"As Required"},{"t":"Portable 21.1 & 4.1 (DOT) – replenish tea, coffee, sugar and milk","f":"As Required"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"}]}]},{"name":"Orange Safety Container","sections":[{"name":"Orange Safety Container / Bldg 13.2","tasks":[{"t":"Dust all windowsills/ furniture including desk, cabinets, and computers.","f":"Weekly"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Weekly"},{"t":"Spot Clean partition glass for finger marks","f":"Weekly"},{"t":"Renew bin liners","f":"Weekly"},{"t":"Vacuum floor / Floor mats / all carpet areas","f":"Weekly"},{"t":"Clean access door handles","f":"Weekly"},{"t":"Clean Interior / Exterior of Fridge","f":"Monthly"},{"t":"Abrasive clean stainless-steel sink","f":"Monthly"},{"t":"Windows to be cleaned inside","f":"Annually"},{"t":"Windows to be cleaned outside","f":"Bi-annually"},{"t":"Replenish paper hand towel","f":"As required"}]}]},{"name":"Guardhouse","sections":[{"name":"GUARDHOUSE","tasks":[{"t":"Dust all windowsills/ furniture including desk, cabinets, and computers.","f":"Mon/Wed/Fri"},{"t":"Empty waste bins. Take waste to main bins outside","f":"Mon/Wed/Fri"},{"t":"Empty recycle paper bins into recycle bins outside","f":"Mon/Wed/Fri"},{"t":"Mop hard floor","f":"Mon/Wed/Fri"},{"t":"Vacuum all carpet areas / Floor Mats","f":"Mon/Wed/Fri"},{"t":"Bench tops","f":"Mon/Wed/Fri"},{"t":"Renew bin liners","f":"Mon/Wed/Fri"},{"t":"Rubbish bins to be washed out with disinfectant","f":"Weekly"},{"t":"Windows to be cleaned","f":"Monthly"}]}]}];
+const APP_URL=location.href.split('#')[0].split('?')[0];
+const invMsg=()=>'Hi team, our cleaning app is ready: Dandenong Clean Round.\n\n1. Open this link: '+APP_URL+'\n2. Tap Create your account. Use your own email and a password, then open the link we email you to confirm it\n3. Type this crew code when asked: '+(window.__crewCode||'(ask your supervisor)')+'\n4. Tap your name to make your profile\n5. Start your shift, tick tasks as you go, then tap Submit when you finish\n\nTip: on your phone, tap Share then Add to Home Screen so it opens like an app.\n\nIf something is wrong, report it under Reports with a photo and a comment.';window.__invMsg=invMsg;
+const NAMES=["Building 2","Building 3","Building 3.2","Building 5","Building 5.2","Building 10","Building 13","Building 15","Building 16","Building 21","Building 21.1","Building 24","All office portables","Orange safety container","Guardhouse"];
+const SH=[
+ {id:'24A',x:690,y:95,w:120,h:27,z:8,s:1},
+ {id:'24',x:687,y:247,w:120,h:85,z:18,g:11},{x:808,y:247,w:146,h:45,z:12},{x:962,y:255,w:160,h:12,z:4},
+ {id:'B5',l:'Building 5',x:685,y:335,w:545,h:85,z:28,g:3},{id:'5.2',x:757,y:420,w:345,h:35,z:8,g:4,s:1,dx:70,dy:20},
+ {id:'4.1',x:780,y:502,w:285,h:82,z:22,g:12,s:1},{id:'B4',l:'Building 4',x:678,y:585,w:466,h:85,z:26},
+ {id:'B3',l:'Building 3',x:677,y:698,w:469,h:168,z:30,g:1},
+ {id:'3.1',x:685,y:875,w:56,h:30,z:8,g:12,s:1},{id:'Am',l:'Amenities',x:790,y:870,w:162,h:37,z:8,s:1},
+ {id:'3.2',x:990,y:903,w:48,h:18,z:10,g:2,s:1},{id:'3.3',x:1040,y:868,w:103,h:47,z:8,s:1},
+ {id:'B2',l:'Building 2',x:711,y:948,w:349,h:135,z:24,g:0},
+ {id:'15',x:672,y:1105,w:162,h:35,z:10,g:7,s:1},
+ {id:'B1',l:'Building 1',x:708,y:1146,w:352,h:160,z:28},{x:1060,y:1190,w:157,h:117,z:20},
+ {id:'21.2',x:379,y:752,w:180,h:78,z:12,s:1},{id:'21',x:424,y:830,w:128,h:88,z:12,g:9},{id:'21.1',x:488,y:920,w:42,h:22,z:8,g:10,s:1},{id:'16',x:420,y:962,w:120,h:120,z:14,g:8},
+ {id:'23',x:1258,y:860,w:100,h:213,z:20},{id:'22',x:1370,y:1083,w:108,h:101,z:16},
+ {id:'9',x:1318,y:725,w:103,h:30,z:6,s:1},{id:'7',x:1347,y:789,w:108,h:27,z:6,s:1},{id:'7B',x:1115,y:1315,w:24,h:12,z:4,s:1},
+ {id:'10',x:1538,y:1330,w:282,h:48,z:12,g:5},
+ {id:'13',x:706,y:1372,w:120,h:45,z:14,g:6},{id:'13.1',x:683,y:1435,w:85,h:25,z:8,s:1},{id:'13.2',x:650,y:1447,w:33,h:20,z:8,g:13,s:1,c:'#E07A1F'},
+ {id:'6',x:874,y:1375,w:36,h:78,z:6,s:1},{id:'12',x:993,y:1375,w:66,h:38,z:8,s:1},
+ {id:'GH',l:'Guardhouse',x:480,y:1288,w:44,h:44,z:7,g:14,s:1}
+];
+const ALL15=Array.from({length:15},(_,i)=>i);const ALLB=ALL15;
+const DEF_ROSTER=[['Bipashana','Evening',[1,2,12,13]],['Kaushani','Evening',[0,7,12]],['Lorena','Evening',[5,6,13,14]],['Safalta','Evening',[8,9,10]],['Jetsie','Evening',[3,4,11,12]],['Sagar','Day',ALL15]];
+let ROSTER={},ROSTMETA={},seeded=false,selfAdd=true;
+const slugOf=n=>{const t=String(n).trim().toLowerCase();return /^[a-z0-9 ]+$/.test(t)?t.replace(/ +/g,'-'):'u-'+[...t].map(c=>c.codePointAt(0).toString(16)).join('-')};
+const todayS=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function applyRoster(list){const t=todayS();ROSTER={};ROSTMETA={};(list||DEF_ROSTER.map(([name,sh,bld])=>({name,sh,bld}))).forEach(x=>{const ended=!!(x.until&&x.until<t);ROSTER[x.name]=ended?[]:(x.bld||[]).slice();ROSTMETA[x.name]={sh:x.sh||'Evening',until:x.until||null,ended,raw:(x.bld||[]).slice(),email:String(x.email||'').toLowerCase()}})}
+applyRoster(null);
+const shiftOf=n=>{const r=rosterName(n);if(!r)return'';const q=(ROSTMETA[r]||{}).sh;return q==='Supervisor'?'Supervisor':(q||'Evening')+' shift'};
+const shiftLabel=p=>!p?'':rosterName(p.name)?shiftOf(p.name):p.sh==='Supervisor'?'Supervisor':p.sh?p.sh+' shift':'';
+const ALIAS={jet:'Jetsie'};
+function rosterName(n){n=String(n||'').trim();const k=n.toLowerCase();if(ALIAS[k]&&ROSTER[ALIAS[k]])return ALIAS[k];return Object.keys(ROSTER).find(r=>r.toLowerCase()===k)||null}
+const myBlds=()=>{const r=me&&rosterName(me.name);return r?ROSTER[r]:(me&&me.all?ALLB:[])};
+const isMine=g=>myBlds().includes(g);
+const manyB=()=>myBlds().length>8;
+const mineV=g=>isMine(g)&&!manyB();
+const FREQ={'Daily':['d','daily'],'Mon/Wed/Fri':['d','daily'],'Friday Night':['d','daily'],'As Required':['d','asreq'],'As required':['d','asreq'],'Weekly':['w','weekly'],'Monthly':['m','monthly'],'Quarterly':['q','longer'],'Bi-annually':['h','longer'],'Annually':['y','longer']};
+const TABS=[['daily','Daily'],['weekly','Weekly'],['monthly','Monthly'],['longer','Longer cycle'],['asreq','As required']];
+const flat=[];
+DATA.forEach((g,gi)=>g.sections.forEach((s,si)=>s.tasks.forEach(t=>{const f=FREQ[t.f]||['d','daily'];t.i=flat.length;t.gi=gi;t.si=si;t.kind=f[0];t.tab=f[1];flat.push(t)})));
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let day=new Date();day.setHours(0,0,0,0);
+let uid=null,db=null,canW=true,peopleCol,ticksCol,myRef;
+const authOk=()=>!auth||auth.mode!=='locked'||auth.owner===uid||(auth.grants||[]).includes(uid);
+const adminOn=()=>admin&&authReady&&!!me&&authOk();
+let ticksKey=null,ticksUnsub=null,subBad=null,logAll=[],dir=[],inboxItems=[],auth=null,authReady=false;
+function setLog(){log=logAll.filter(x=>!me||x.name===me.name)}
+function subTicks(){const k=claimKey(me.name);if(k===ticksKey)return;ticksKey=k;if(ticksUnsub)ticksUnsub();ticks={};ticksReady=false;
+ ticksCol=db.collection('data/users/'+uid+'/lists/'+k);
+ ticksUnsub=ticksCol.onSnapshot(s=>{if(!ticksReady&&s.metadata.fromCache&&navigator.onLine)return;const n={};s.docs.forEach(d=>{const p=(d.data()||{}).p;if(p)for(const key in p)n[key]=new Set(p[key])});ticks=n;ticksReady=true;if(me&&me.ok)renderAll()},subBad||(()=>{}))}
+let me=null,people={},log=[],ticks={},ticksReady=false,peopleReady=false,admin=false,allLogs={},subsOn={},af='',at='all',subArm=false;
+const YAW0=.18,ZOOM0=1.2;
+let zoom=ZOOM0,fx=1100,fy=780,sel=null,ctab='daily',view='site',yaw=YAW0,photo=null,endArm=false,gateKind='';
+function monday(d){const m=new Date(d);m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
+function keyFor(t,d){const y=d.getFullYear(),mo=d.getMonth();switch(t.kind){case 'd':return 'd'+fmt(d);case 'w':return 'w'+fmt(monday(d));case 'm':return 'm'+y+'-'+pad(mo+1);case 'q':return 'q'+y+'-'+(Math.floor(mo/3)+1);case 'h':return 'h'+y+'-'+(mo<6?1:2);default:return 'y'+y}}
+function docOf(k){const t=k[0],r=k.slice(1);if(t==='d'||t==='w'||t==='m')return 't'+r.slice(0,7);const y=r.slice(0,4);if(t==='q')return 't'+y+'-'+pad((+r.slice(6)-1)*3+1);if(t==='h')return 't'+y+'-'+(r.slice(6)==='1'?'01':'07');return 't'+y+'-01'}
+function due(t,d){const w=d.getDay();if(t.f==='Mon/Wed/Fri')return w===1||w===3||w===5;if(t.f==='Friday Night')return w===5;return true}
+function periodLabel(t,d){const y=d.getFullYear(),mo=d.getMonth();switch(t.kind){case 'd':return d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'});case 'w':return 'Week of '+monday(d).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});case 'm':return MON[mo]+' '+y;case 'q':return 'Q'+(Math.floor(mo/3)+1)+' '+y;case 'h':return (mo<6?'Jan to Jun ':'Jul to Dec ')+y;default:return String(y)}}
+const isDone=t=>{const s=ticks[keyFor(t,day)];return !!(s&&s.has(t.i))};
+const tidy=s=>s.replace(/\s+/g,' ').replace(/\b[A-Z][A-Z&\/-]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
+function stat(gi){let n=0,k=0;for(const t of flat){if(t.gi===gi&&t.tab==='daily'&&due(t,day)){n++;if(isDone(t))k++}}return{n,k}}
+function say(m,err){const e=$('save');e.textContent=m;e.style.color=err?'var(--bad)':''}
+const hms=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s/60)%60)+':'+pad(s%60)};
+const dur=ms=>{const m=Math.round(ms/60000);return Math.floor(m/60)+' h '+pad(m%60)+' min'};
+const tm=ms=>new Date(ms).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});
+const dt=ms=>new Date(ms).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+
+/* ---- ticks (private to each person) ---- */
+const chains={};
+function setTick(t,on){const key=keyFor(t,day);const s=ticks[key]||(ticks[key]=new Set());on?s.add(t.i):s.delete(t.i);return docOf(key)}
+function persist(ids){[...new Set(ids)].forEach(id=>{chains[id]=(chains[id]||Promise.resolve()).then(async()=>{const p={};for(const k in ticks){if(docOf(k)===id&&ticks[k].size)p[k]=[...ticks[k]].sort((a,b)=>a-b)}
+ try{await ticksCol.doc(id).set({p});say('Saved.')}catch(e){say('Could not save. Check your connection and tick again.',true)}})})}
+
+/* ---- gate ---- */
+function gate(kind,html){if(gateKind===kind&&kind!=='load')return;gateKind=kind;$('gate').innerHTML=html;$('gate').hidden=!html;$('appv').hidden=!!html;if(html)$('who').hidden=true}
+const EMAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const claimKey=n=>slugOf(rosterName(n)||n);
+const lev=(a,b)=>{a=a.toLowerCase();b=b.toLowerCase();const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const near=n=>n.length>=3?(Object.keys(ROSTER).find(r=>lev(n,r)<=2)||null):null;
+const SHIFTS=[['Evening','Evening shift'],['Day','Day shift'],['Cover','Cover shift'],['Supervisor','Supervisor or developer']];
+async function saveProfile(n,email,sh){const r=rosterName(n),name=r||n.trim();if(r){const re=((ROSTMETA[r]||{}).email||'');if(re&&re!==String(window.__authEmail||'').toLowerCase())throw new Error('wrongaccount')}
+ const d={name,email:email||'',ok:true,sh:r?((ROSTMETA[r]||{}).sh||'Evening'):sh,all:!r&&sh!=='Supervisor',bld:r&&ROSTER[r].length?ROSTER[r][0]:null};
+ const cr=db.collection('claims').doc(claimKey(name)),c=await cr.get();if(c.exists&&c.data().uid!==uid)throw new Error('claimed');await cr.set({uid,ts:Date.now(),name});
+ if(me)await myRef.update(d);else await myRef.set({...d,onShift:false,created:Date.now()})}
+function login(){gate('onboard','<div id="lg"></div>');let email=me&&me.email||'';step1();
+ const lock=v=>document.querySelectorAll('#lg button').forEach(b=>b.disabled=v);
+ function step1(msg){$('lg').innerHTML=`<div class="herowrap"><svg class="herosvg" viewBox="0 0 400 180" role="img" aria-label="Cleaning supplies: mop and bucket, vacuum cleaner, spray bottle and cleaning chemical"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F6F9"/><stop offset="1" stop-color="#BDE8F0"/></linearGradient></defs><rect width="400" height="180" rx="22" fill="url(#hg)"/><rect y="152" width="400" height="28" fill="#A9DCE6" opacity=".55"/><g fill="rgba(10,60,75,.14)"><ellipse cx="70" cy="156" rx="40" ry="5"/><ellipse cx="170" cy="156" rx="40" ry="5"/><ellipse cx="264" cy="152" rx="26" ry="4"/><ellipse cx="309" cy="156" rx="22" ry="4"/><ellipse cx="361" cy="156" rx="22" ry="4"/></g><g stroke-linecap="round" fill="none"><line x1="82" y1="96" x2="124" y2="22" stroke="#B08957" stroke-width="6"/><path d="M76 84Q72 104 78 114M83 84Q81 106 85 116M90 84Q92 106 90 114M97 84Q103 102 99 112" stroke="#E9EEF0" stroke-width="6"/><path d="M76 84Q72 104 78 114M90 84Q92 106 90 114" stroke="#C5D0D5" stroke-width="1.5"/></g><path d="M38 102L102 102L94 150L46 150Z" fill="#F5C518"/><path d="M38 102L102 102L99 118L41 118Z" fill="#FFD84D"/><ellipse cx="70" cy="102" rx="32" ry="7" fill="#FFE27A"/><ellipse cx="70" cy="102" rx="26" ry="4.5" fill="#7FD6E6"/><path d="M40 104Q70 60 100 104" fill="none" stroke="#27404A" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="152" r="4.5" fill="#27404A"/><circle cx="84" cy="152" r="4.5" fill="#27404A"/><path d="M205 112Q236 112 236 84Q236 58 262 54" fill="none" stroke="#27404A" stroke-width="8" stroke-linecap="round"/><line x1="262" y1="54" x2="284" y2="138" stroke="#9AA7AD" stroke-width="5" stroke-linecap="round"/><rect x="258" y="48" width="18" height="9" rx="4" fill="#27404A" transform="rotate(-18 267 52)"/><rect x="266" y="138" width="42" height="11" rx="5.5" fill="#27404A"/><rect x="140" y="96" width="66" height="42" rx="19" fill="#0A7C94"/><rect x="150" y="85" width="46" height="15" rx="7.5" fill="#1BB7CB"/><circle cx="164" cy="116" r="5.5" fill="#F5C518"/><rect x="176" y="112" width="20" height="8" rx="4" fill="#BDE8F0"/><circle cx="156" cy="141" r="10" fill="#27404A"/><circle cx="156" cy="141" r="3.5" fill="#BDE8F0"/><circle cx="192" cy="141" r="10" fill="#27404A"/><circle cx="192" cy="141" r="3.5" fill="#BDE8F0"/><rect x="294" y="98" width="34" height="54" rx="9" fill="#3DBE7A"/><rect x="299" y="114" width="24" height="22" rx="4" fill="#fff" opacity=".88"/><circle cx="311" cy="125" r="5" fill="#3DBE7A"/><rect x="303" y="86" width="16" height="14" rx="3" fill="#F2F5F6"/><rect x="296" y="72" width="36" height="16" rx="6" fill="#27404A"/><rect x="330" y="76" width="12" height="6" rx="3" fill="#27404A"/><path d="M302 88L297 102" stroke="#27404A" stroke-width="4" stroke-linecap="round"/><rect x="346" y="94" width="34" height="58" rx="8" fill="#2F7FD6"/><rect x="354" y="80" width="18" height="15" rx="3" fill="#F5C518"/><rect x="351" y="110" width="28" height="28" rx="4" fill="#fff"/><path d="M365 114L374 132L356 132Z" fill="#F28C0F"/><rect x="364" y="120" width="2" height="6" fill="#fff"/><circle cx="365" cy="129" r="1.2" fill="#fff"/><g fill="rgba(255,255,255,.55)" stroke="#7FD6E6" stroke-width="2"><circle cx="196" cy="34" r="15"/><circle cx="236" cy="20" r="8"/><circle cx="40" cy="40" r="10"/><circle cx="150" cy="56" r="6"/><circle cx="340" cy="44" r="13"/><circle cx="382" cy="22" r="6"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M189 30Q191 25 196 24"/><path d="M335 40Q337 35 342 34"/><path d="M36 36Q38 32 42 32"/></g><g fill="#fff"><path d="M112 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M276 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M372 64l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g></svg></div><h2>Login</h2><p class="sub">Please sign in to continue.</p><div class="uf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6 8-6s7 1.5 8 6"/></svg><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="Your name" aria-label="Your name"></div><div class="uf"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 8l8 6 8-6"/></svg><input type="email" id="em" autocomplete="email" inputmode="email" maxlength="120" placeholder="Email (optional)" aria-label="Email address, optional" value="${esc(email)}"></div><div class="err" id="ne" role="alert">${esc(msg||'')}</div><div class="lgrow"><div class="note">New here? Type your name and add yourself in the next step. Your name is locked to your own account.</div><button class="lgbtn" id="nb">Login</button></div></div>`;
+  $('nb').onclick=next;$('nm').onkeydown=e=>{if(e.key==='Enter')next()};$('nm').oninput=()=>{$('ne').textContent=''};$('em').oninput=()=>{$('ne').textContent=''}}
+ function next(){const n=$('nm').value.trim().replace(/\s+/g,' ');email=$('em').value.trim();const err=m=>{$('ne').textContent=m};
+  if(n.length<2){err('Type your name.');return}
+  if(email&&!EMAILRE.test(email)){err('That email does not look right. Fix it or leave it empty.');return}
+  const r=rosterName(n);if(r){go(r,n);return}
+  const nr=near(n);if(nr)step2(n,nr);else step3(n)}
+ async function go(n,typed,sh){lock(true);try{await saveProfile(n,email,sh)}catch(x){if(x&&x.message==='claimed')step1(n+' is already used by another account. Ask your supervisor to release it.');else if(x&&x.message==='wrongaccount')step1(n+' is set up for a different email. Sign in with that email, or ask your supervisor.');else{$('ne').textContent='Could not save. Check your connection and try again.';lock(false)}}}
+ function step2(n,nr){$('lg').innerHTML=`<h2>Did you mean ${esc(nr)}?</h2><p class="sub">You typed "${esc(n)}". We have a person called ${esc(nr)}.</p><div class="err" id="ne" role="alert"></div><div class="ctl"><button class="btn pri block" id="y">Yes, I am ${esc(nr)}</button><button class="btn block" id="no">No, add me as new</button><button class="btn block" id="bk">Back</button></div>`;
+  $('y').onclick=()=>go(nr,n);$('no').onclick=()=>step3(n);$('bk').onclick=()=>step1()}
+ function step3(n){if(!selfAdd){$('lg').innerHTML=`<h2>Ask your supervisor</h2><p class="sub">We do not have the name ${esc(n)} yet. Check the spelling, or ask your supervisor to add you first.</p><div class="ctl"><button class="btn pri block" id="bk3">Back</button></div>`;$('bk3').onclick=()=>step1();return}let sh=null;$('lg').innerHTML=`<h2>Welcome, ${esc(n)}</h2><p class="sub">We do not have this name yet. Choose your shift to add yourself. Cover and day staff can open every building.</p><div class="chips" id="shc">${SHIFTS.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="false">${l}</button>`).join('')}</div><div class="err" id="ne" role="alert"></div><div class="ctl"><button class="btn pri block" id="add">Add me</button><button class="btn block" id="bk">Back</button></div>`;
+  document.querySelectorAll('#shc .chip').forEach(b=>b.onclick=()=>{sh=b.dataset.k;document.querySelectorAll('#shc .chip').forEach(x=>{const on=x===b;x.classList.toggle('sel',on);x.setAttribute('aria-pressed',on)});$('ne').textContent=''});
+  $('add').onclick=()=>{if(!sh){$('ne').textContent='Choose your shift.';return}go(n,n,sh)};$('bk').onclick=()=>step1()}}
+
+/* ---- 3D site (isometric SVG, colours taken from the aerial photo) ---- */
+const CX=1100,CY=780,SC=3.1,PIT=.93,SP=Math.sin(PIT),CP=Math.cos(PIT),OX=380,OY=318;
+let dragged=false;
+function P(x,y,z){const K=SC*zoom,X=(x-fx)/8,Y=(y-fy)/8,c=Math.cos(yaw),s=Math.sin(yaw),yr=X*s+Y*c;return[OX+(X*c-Y*s)*K,OY+yr*K*SP-z*K*CP,yr]}
+function setFocus(){const t=sel!=null&&zoom>1.5?SH.find(x=>x.g===sel):null;if(t){fx=t.x+t.w/2;fy=t.y+t.h/2}else{fx=CX;fy=CY}}
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const dk=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const TREES=[],GREENS=['#4F8449','#5E9355','#3F7041'];
+for(let i=0;i<58;i++)TREES.push({x:1575+rnd()*310,y:70+rnd()*1180,r:3.2+rnd()*1.8,c:i%3});
+for(let i=0;i<16;i++)TREES.push({x:312+rnd()*230,y:80+rnd()*640,r:3+rnd()*1.6,c:(i+1)%3});
+const CARS=[];
+[[0,'#B5362B'],[2,'#2F5F8F'],[3,'#E9EBEC'],[5,'#2B2F35'],[8,'#D9A441']].forEach(([k,c])=>CARS.push({x:331+k*25,y:1034,w:13,h:26,z:5,c,s:1,car:1}));
+[[1,'#9AA3AD'],[2,'#2B2F35'],[4,'#E9EBEC'],[6,'#2F5F8F'],[7,'#B5362B'],[9,'#4F7F5C']].forEach(([k,c])=>CARS.push({x:331+k*25,y:1178,w:13,h:26,z:5,c,s:1,car:1}));
+const RP=['#7F97B3','#6D84A1','#8CA2BA','#5E6B7A'];
+function look(s){if(s.c)return{r:s.c,w:dk(s.c,s.car?.7:.8)};if(s.s)return{r:'#C9CED4',w:'#E2E5E8'};let h=0;String(s.id||s.x).split('').forEach(ch=>h+=ch.charCodeAt(0));return{r:RP[h%4],w:'#C4CBD3'}}
+const pillLabel=s=>s.id==='GH'?'Guard':s.id==='13.2'?'Orange':(/^B\d/.test(s.id)?s.id:'B'+s.id);
+const quad=(a,f)=>`<polygon points="${pts(a.map(q=>P(q[0],q[1],0)))}" fill="${f}"/>`;
+const gline=(a,b,st,w,extra)=>{const p=P(a[0],a[1],0),q=P(b[0],b[1],0);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${st}" stroke-width="${w}" ${extra||''}/>`};
+const FENCE=[[[580,85],[576,545]],[[576,600],[570,640]],[[545,1090],[545,1285]],[[545,1385],[620,1385],[620,1490]],[[330,545],[576,545]],[[330,600],[576,600]]];
+function fenceSvg(){let h='';FENCE.forEach(l=>{for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1];h+=`<polygon points="${pts([P(a[0],a[1],0),P(b[0],b[1],0),P(b[0],b[1],6),P(a[0],a[1],6)])}" fill="rgba(35,45,55,.2)" stroke="#4A4F55" stroke-width=".9"/>`}});return h}
+const GATES=[[568,572,'Gate'],[528,1352,'Gate']];
+function gateSvg(){return GATES.map(g=>{const t=P(g[0],g[1],8),w=44;return `<g class="gt"><rect x="${(t[0]-w/2).toFixed(1)}" y="${(t[1]-11).toFixed(1)}" width="${w}" height="22" rx="6"/><text x="${t[0].toFixed(1)}" y="${t[1].toFixed(1)}">${g[2]}</text></g>`}).join('')}
+function groundSvg(){let h=quad([[-1500,-1500],[3600,-1500],[3600,3000],[-1500,3000]],'#9AA0A6');
+ h+=quad([[300,40],[565,40],[565,745],[300,745]],'#86AD70')+quad([[1555,40],[1900,40],[1900,1290],[1555,1290]],'#6F9660')+quad([[318,1012],[585,1012],[585,1252],[318,1252]],'#868D94');
+ h+=gline([1500,40],[1500,1300],'#7A6A5A',7,'stroke-dasharray="1.6 3.4"')+gline([1500,40],[1500,1300],'#4A4F55',1.3)+gline([1516,40],[1516,1300],'#4A4F55',1.3);
+ for(let i=0;i<=10;i++){const x=324+i*25;h+=gline([x,1022],[x,1078],'#F1F3F4',1)+gline([x,1166],[x,1222],'#F1F3F4',1)}
+ return h+fenceSvg()}
+function roofDetail(s){if(s.w*s.h<6000||s.s)return'';const hz=s.w>=s.h,L=hz?s.w:s.h,cx=s.x+s.w/2,cy=s.y+s.h/2;let o='';
+ const at=(u,v)=>hz?[s.x+u,cy+v]:[cx+v,s.y+u];const ln=(a,b,w,c)=>{const p=P(a[0],a[1],s.z),q=P(b[0],b[1],s.z);return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" pointer-events="none"/>`};
+ o+=ln(at(L*.05,0),at(L*.95,0),1.3,'rgba(255,255,255,.4)');
+ if(s.w*s.h>12000){const o2=(hz?s.h:s.w)*.27;o+=ln(at(L*.05,o2),at(L*.95,o2),.8,'rgba(255,255,255,.22)')+ln(at(L*.05,-o2),at(L*.95,-o2),.8,'rgba(255,255,255,.22)')}
+ const n=Math.max(2,Math.round(L/70));for(let i=0;i<n;i++){const u=L*(i+.5)/n,a=at(u-11,-5),b=at(u+11,-5),c=at(u+11,5),d=at(u-11,5);o+=`<polygon points="${pts([a,b,c,d].map(q=>P(q[0],q[1],s.z)))}" fill="#EAF2F8" opacity=".92" pointer-events="none"/>`}
+ return o}
+function build3d(){setFocus();const sn=Math.sin(yaw),cs=Math.cos(yaw);const st=DATA.map((_,gi)=>stat(gi));
+ const items=SH.concat(CARS).map(s=>({s,d:P(s.x+s.w/2,s.y+s.h/2,0)[2]})).concat(TREES.map(t=>({t,d:P(t.x,t.y,0)[2]}))).sort((a,b)=>a.d-b.d);
+ let h='',pill='',lab='';
+ items.forEach(it=>{
+  if(it.t){const t=it.t,b=P(t.x,t.y,0),c=P(t.x,t.y,13),r=t.r*SC*zoom;h+=`<line x1="${b[0].toFixed(1)}" y1="${b[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke="#5B4636" stroke-width="2"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${r.toFixed(1)}" fill="${GREENS[t.c]}"/><circle cx="${(c[0]-r*.3).toFixed(1)}" cy="${(c[1]-r*.3).toFixed(1)}" r="${(r*.55).toFixed(1)}" fill="#fff" opacity=".13"/>`;return}
+  const s=it.s,L=look(s),c=[[s.x,s.y],[s.x+s.w,s.y],[s.x+s.w,s.y+s.h],[s.x,s.y+s.h]],N=[[0,-1],[1,0],[0,1],[-1,0]];
+  const click=s.g!=null,k=click?(st[s.g].n&&st[s.g].k===st[s.g].n?'d':st[s.g].k?'p':''):'';
+  let b=click?`<g class="g${s.g===sel?' sel':''}${mineV(s.g)?' mine':''}" data-g="${s.g}" data-sid="${s.id}" role="button" tabindex="0" aria-label="${NAMES[s.g]}">`:'<g class="nogo">';
+  for(let e=0;e<4;e++){const n=N[e];if(n[0]*sn+n[1]*cs<=.001)continue;const a=c[e],b2=c[(e+1)%4];
+   const poly=pts([P(a[0],a[1],0),P(b2[0],b2[1],0),P(b2[0],b2[1],s.z),P(a[0],a[1],s.z)]);
+   b+=`<polygon class="wall" fill="${L.w}" points="${poly}"/>`+((e%2)?`<polygon class="shade" points="${poly}"/>`:'')}
+  b+=`<polygon class="roof" fill="${L.r}" points="${pts(c.map(q=>P(q[0],q[1],s.z)))}"/>${roofDetail(s)}</g>`;h+=b;
+  const t=P(s.x+s.w/2,s.y+s.h/2,s.z);
+  if(click){const sg=st[s.g],mine=mineV(s.g),big=mine||s.g===sel,px=t[0]+(s.dx||0),py=t[1]-13+(s.dy||0),cl=(k+(mine?' m':'')+(big?'':' sm')).trim();
+   if(big){const tx=pillLabel(s)+(sg.n?'  '+sg.k+'/'+sg.n:''),w=tx.length*8.4+22;
+    pill+=`<g class="pl ${cl}"><rect x="${(px-w/2).toFixed(1)}" y="${(py-12).toFixed(1)}" width="${w.toFixed(1)}" height="24" rx="12"/><text x="${px.toFixed(1)}" y="${py.toFixed(1)}">${esc(tx)}</text></g>`}
+   else pill+=`<g class="pl ${cl}"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="11"/><text x="${px.toFixed(1)}" y="${py.toFixed(1)}">${esc(s.id==='GH'?'G':s.id==='13.2'?'OC':s.id.replace(/^B/,''))}</text></g>`}
+  else if(s.l)lab+=`<text class="d" x="${t[0].toFixed(1)}" y="${t[1].toFixed(1)}">${esc(s.l)}</text>`});
+ $('scene').innerHTML=groundSvg()+h+lab+gateSvg()+pill;
+ $('scene').querySelectorAll('.g').forEach(e=>{const g=+e.dataset.g,sid=e.dataset.sid;e.addEventListener('click',()=>{if(!dragged)pick(g,sid)});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(g,sid)}})});
+ if(!walking)$('hint').textContent='Drag to turn. + / - to zoom. Tap a building.'}
+
+/* ---- walking figure ---- */
+let walking=false,walkT0=0,walkDur=1,walkRaf=0,walkPath=[],walkCum=[],walkCb=null;
+const GATE=[545,1318];
+const Wc=(y,ax)=>[[620,1318],[620,y],[ax,y]];
+const ROUTE={'24':Wc(290,678),'B5':Wc(378,676),'5.2':Wc(437,748),'4.1':Wc(543,772),'B3':Wc(780,668),'3.1':Wc(890,678),'B2':Wc(1015,702),'15':Wc(1122,664),'21':Wc(874,560),'16':Wc(1022,548),'21.1':Wc(931,545),'13':[[620,1318],[620,1394],[698,1394]],'3.2':[[620,1318],[620,930],[1014,930],[1014,924]],'10':[[620,1340],[1530,1340],[1530,1354]],'13.2':[[600,1340],[666,1342],[666,1440]],'GH':[[526,1310]]};
+const sidOf=g=>{const s=SH.find(x=>x.g===g);return s?s.id:null};
+const reduced=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawWalker(x,y,dist,i){const p=P(x,y,0),ph=dist*.085,sw=Math.sin(ph)*5,bob=Math.abs(Math.sin(ph))*1.5;
+ $('walker').setAttribute('transform','translate('+p[0].toFixed(1)+' '+(p[1]-bob).toFixed(1)+') scale('+(1.3*Math.sqrt(zoom)).toFixed(2)+')');
+ $('lg1').setAttribute('x2',-1+sw);$('lg2').setAttribute('x2',1-sw);$('ar1').setAttribute('x2',-6-sw*.8);$('ar2').setAttribute('x2',6+sw*.8);
+ $('trail').setAttribute('points',walkPath.slice(0,i).map(q=>{const r=P(q[0],q[1],0);return r[0].toFixed(1)+','+r[1].toFixed(1)}).concat([p[0].toFixed(1)+','+p[1].toFixed(1)]).join(' '))}
+function walkFrame(now){if(!walking)return;const t=Math.min(1,(now-walkT0)/walkDur),tot=walkCum[walkCum.length-1],dist=t*tot;
+ let i=1;while(i<walkCum.length-1&&walkCum[i]<dist)i++;
+ const a=walkPath[i-1],b=walkPath[i],sg=(walkCum[i]-walkCum[i-1])||1,u=Math.min(1,Math.max(0,(dist-walkCum[i-1])/sg));
+ drawWalker(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,dist,i);
+ if(t>=1)endWalk(true);else walkRaf=requestAnimationFrame(walkFrame)}
+function endWalk(go){if(!walking)return;walking=false;cancelAnimationFrame(walkRaf);$('walker').setAttribute('hidden','');$('trail').setAttribute('points','');$('hint').textContent='Drag to turn. + / - to zoom. Tap a building.';const cb=walkCb;walkCb=null;if(go&&cb)cb()}
+function walkTo(sid,cb){const r=ROUTE[sid];if(!r||reduced()){cb();return}
+ walkPath=[GATE].concat(r);walkCum=[0];for(let i=1;i<walkPath.length;i++)walkCum.push(walkCum[i-1]+Math.hypot(walkPath[i][0]-walkPath[i-1][0],walkPath[i][1]-walkPath[i-1][1]));
+ const tot=walkCum[walkCum.length-1];walkDur=Math.min(2900,Math.max(700,tot/.5));walkCb=cb;walking=true;walkT0=performance.now();
+ $('hint').textContent='Walking to '+(NAMES[(SH.find(s=>s.id===sid)||{}).g]||'building')+'. Tap to skip.';$('walker').removeAttribute('hidden');walkRaf=requestAnimationFrame(walkFrame)}
+function bindDrag(){const sv=$('td');let sx=null,y0=0;
+ sv.addEventListener('pointerdown',e=>{if(walking)return;sx=e.clientX;y0=yaw;dragged=false});
+ window.addEventListener('pointermove',e=>{if(sx===null||walking)return;const dx=e.clientX-sx;if(Math.abs(dx)>6)dragged=true;if(dragged){yaw=y0+dx/sv.getBoundingClientRect().width*4;build3d()}});
+ const up=()=>{sx=null;setTimeout(()=>{dragged=false},0)};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+ sv.addEventListener('click',()=>{if(walking&&performance.now()-walkT0>300)endWalk(true)});
+ $('rl').onclick=()=>{yaw-=.5;build3d()};$('rr').onclick=()=>{yaw+=.5;build3d()};$('rz').onclick=()=>{yaw=YAW0;zoom=ZOOM0;build3d()};$('rp').onclick=()=>{yaw=0;build3d()};$('zi').onclick=()=>{zoom=Math.min(3.4,zoom*1.35);build3d()};$('zo').onclick=()=>{zoom=Math.max(.8,zoom/1.35);build3d()}}
+async function pick(g,sid){if(walking)return;sel=g;if(me&&me.bld!==g&&canW)myRef.update({bld:g}).catch(()=>{});
+ if(view==='site')walkTo(sid||sidOf(g),()=>show('check'));else show('check')}
+const chipH=i=>{const s=stat(i);const k=s.n&&s.k===s.n?'done':s.k?'part':'';return `<button class="chip ${k}${i===sel?' sel':''}" data-g="${i}" aria-pressed="${i===sel}"><span class="dot"></span>${NAMES[i]}<small>${s.n?s.k+'/'+s.n:''}</small></button>`};
+function ring(k,n){const r=16,c=2*Math.PI*r,p=n?k/n:0;return `<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="${r}" fill="none" style="stroke:var(--line)" stroke-width="5.5"/><circle cx="22" cy="22" r="${r}" fill="none" style="stroke:${n&&k===n?'var(--ok)':'var(--accent)'}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/></svg>`}
+function chips(){const m=myBlds(),o=NAMES.map((_,i)=>i).filter(i=>!m.includes(i));
+ $('mywrap').hidden=!m.length;$('mylab').textContent=manyB()?'All buildings':'Your buildings';$('othlab').hidden=!o.length;
+ $('mycards').innerHTML=m.map(i=>{const s=stat(i);return `<button class="bc${i===sel?' sel':''}" data-g="${i}">${ring(s.k,s.n)}<span><b>${NAMES[i]}</b><small>${s.n?s.k+' of '+s.n+' daily done':'No daily tasks today'}</small></span></button>`}).join('');
+ $('chips').innerHTML=o.map(chipH).join('');
+ document.querySelectorAll('#mycards .bc,#chips .chip').forEach(e=>e.onclick=()=>pick(+e.dataset.g))}
+function hello(){const t=new Date();$('hdate').textContent=t.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long'})+(shiftLabel(me)?' · '+shiftLabel(me):'');$('hello').textContent='Hi '+me.name}
+
+/* ---- checklist ---- */
+function detail(){const el=$('detail');
+ if(sel==null){el.innerHTML='<div class="empty">Choose your building on the Site tab first.</div><button class="btn pri" id="gosite">Open Site</button>';$('gosite').onclick=()=>show('site');return}
+ const g=DATA[sel],keep=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.i:null;
+ const inTab=(t,tb)=>t.gi===sel&&t.tab===tb&&due(t,day);
+ const rem=tb=>flat.filter(t=>inTab(t,tb)&&!isDone(t)).length;
+ const st=stat(sel);
+ let h=myBlds().length>1?`<div class="chips scroll" style="margin:0 0 12px">${myBlds().map(chipH).join('')}</div>`:'';
+ h+=`<div class="dhead"><h2>${esc(NAMES[sel])}</h2><span class="pill">${st.n?st.k+' of '+st.n+' daily done':'No daily tasks today'}</span></div><div class="bar"><i style="width:${st.n?100*st.k/st.n:0}%"></i></div>`;
+ if(!flat.some(t=>inTab(t,ctab)))ctab=flat.some(t=>inTab(t,'daily'))?'daily':(TABS.map(x=>x[0]).find(k=>flat.some(t=>inTab(t,k)))||'daily');
+ h+='<div class="tabs" role="tablist">'+TABS.map(([k,l])=>{const c=flat.filter(t=>inTab(t,k)).length;if(!c)return'';const r=rem(k);return `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===ctab}">${l}</button>`}).join('')+'</div>';
+ const sample=flat.find(t=>t.gi===sel&&t.tab===ctab);
+ if(sample&&ctab!=='longer')h+=`<div class="period">${esc(periodLabel(sample,day))}</div>`;
+ let any=false;
+ g.sections.forEach((s,si)=>{const ts=s.tasks.filter(t=>t.tab===ctab&&due(t,day));if(!ts.length)return;any=true;const all=ts.every(isDone);
+  h+=`<div class="sec"><div class="sechead"><h3>${esc(tidy(s.name))}</h3><button class="link" data-all="${si}">${all?'Untick all':'Tick all'}</button></div>`;
+  ts.forEach(t=>{const d=isDone(t);h+=`<label class="task${d?' done':''}"><input type="checkbox" data-i="${t.i}" ${d?'checked':''} ${ticksReady&&canW?'':'disabled'}><span>${esc(t.t)}</span>${ctab==='longer'?`<em>${esc(t.f)} · ${esc(periodLabel(t,day))}</em>`:(t.f!=='Daily'&&ctab==='daily'?`<em>${esc(t.f)}</em>`:'')}</label>`});h+='</div>'});
+ if(!any)h+='<div class="empty">No tasks due on this day.</div>';
+ else if(ctab==='daily'){const k=flat.filter(t=>t.gi===sel&&t.tab==='daily'&&!due(t,day)).length;if(k)h+=`<div class="note">${k} more task${k>1?'s':''} for this building ${k>1?'are':'is'} not due on this day.</div>`}
+ h+='<div class="ctl"><button class="btn" id="rep">Report a problem here</button></div>';
+ if(ticksReady){const last=log.find(x=>x.type==='submit'&&x.date===fmt(day));h+=`<div class="sec"><h3>Finish work</h3><div class="note">${last?'Submitted at '+tm(last.ts)+'. You can submit again after more work.':'When all your work is done, submit it so your supervisor can see it.'}</div><div class="ctl"><button class="btn pri" id="subm" ${canW?'':'disabled'}>${subArm?'Tap again to submit':(me.onShift?'Submit and end shift':'Submit work')}</button></div></div>`}
+ el.innerHTML=h;
+ el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ctab=b.dataset.tab;detail()});
+ el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>pick(+b.dataset.g));
+ el.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{const t=flat[+c.dataset.i];persist([setTick(t,c.checked)]);renderAll()});
+ el.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{if(!ticksReady||!canW)return;const ts=g.sections[+b.dataset.all].tasks.filter(t=>t.tab===ctab&&due(t,day)),on=!ts.every(isDone);persist(ts.map(t=>setTick(t,on)));renderAll()});
+ $('rep').onclick=()=>{$('rb').value=String(sel);show('report')};
+ if($('subm'))$('subm').onclick=()=>{if(!subArm){subArm=true;detail();setTimeout(()=>{if(subArm){subArm=false;detail()}},4000);return}subArm=false;doSubmit()};
+ if(keep){const e=el.querySelector(`input[data-i="${keep}"]`);if(e)e.focus()}
+ $('day').value=fmt(day)}
+
+/* ---- shift ---- */
+const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const logCol=()=>myRef.collection('log');
+const myShifts=()=>log.filter(x=>x.type==='shift');
+function shiftBar(){const el=$('shift');el.classList.toggle('onshift',!!(me&&me.onShift));
+ if(me&&me.onShift){el.innerHTML=`<div class="on"><i class="live"></i><div><b>On shift</b><div class="sub">since ${tm(me.shiftStart)}</div></div><span class="clock" data-since="${me.shiftStart}">${hms(Date.now()-me.shiftStart)}</span></div><button class="btn ${endArm?'stop':''}" id="sb" ${canW?'':'disabled'}>${endArm?'Tap again to end shift':'End shift'}</button>`;
+  $('sb').onclick=()=>{if(!endArm){endArm=true;shiftBar();setTimeout(()=>{if(endArm){endArm=false;shiftBar()}},4000);return}endArm=false;endShift()}}
+ else{el.innerHTML=`<div><b>Not on shift</b><div class="sub">Start your shift when you begin work.</div></div><button class="btn pri" id="sb" ${canW?'':'disabled'}>Start shift</button>`;$('sb').onclick=startShift}}
+const shiftDoc=(id,start,end)=>logCol().doc(id).set({type:'shift',uid,name:me.name,ts:start,start,end,bld:me.bld==null?null:me.bld});
+async function startShift(){const start=Date.now(),id=rid('s');$('sb').disabled=true;
+ try{await shiftDoc(id,start,null);await myRef.update({onShift:true,shiftStart:start,shiftId:id})}catch(e){shiftBar();toast('Could not start the shift. Try again.')}}
+async function finishShift(end){await shiftDoc(me.shiftId,me.shiftStart,end);await myRef.update({onShift:false,shiftStart:null,shiftId:null})}
+async function endShift(){$('sb').disabled=true;try{await finishShift(Date.now())}catch(e){shiftBar();toast('Could not end the shift. Try again.')}}
+function toast(m){if(view==='check')say(m,true);else alert_(m)}
+function alert_(m){const b=document.createElement('div');b.className='banner';b.setAttribute('role','alert');b.textContent=m;$('shift').after(b);setTimeout(()=>b.remove(),5000)}
+
+/* ---- submit ---- */
+function buildSummary(){const m=myBlds().length?myBlds():(sel!=null?[sel]:[]);return m.map(gi=>{const done=[],missed=[];flat.forEach(t=>{if(t.gi!==gi||!due(t,day))return;if(isDone(t))done.push(t.i);else if(t.tab==='daily')missed.push(t.i)});return{g:gi,done,missed}})}
+async function doSubmit(){const now=Date.now();$('subm').disabled=true;
+ try{await logCol().doc(rid('u')).set({type:'submit',uid,name:me.name,ts:now,date:fmt(day),shiftStart:me.onShift?me.shiftStart:null,shiftEnd:me.onShift?now:null,sum:buildSummary()});
+  if(me.onShift)await finishShift(now);
+  const dk='d'+fmt(day);if(ticks[dk]){const id=docOf(dk);delete ticks[dk];persist([id]);await chains[id]}
+  say('Submitted. Your checklist is clear for the next shift.');renderAll()}
+ catch(e){say('Could not submit. Check your connection and try again.',true);detail()}}
+const sumLine=s=>{const d=s.sum.reduce((a,x)=>a+x.done.length,0),m=s.sum.reduce((a,x)=>a+x.missed.length,0);return d+' done'+(m?', '+m+' not done':'')};
+
+/* ---- history (own) ---- */
+function history(){const su=log.filter(x=>x.type==='submit'),sh=myShifts();
+ $('subs').innerHTML=su.length?su.slice(0,10).map(s=>`<div class="row"><div><b>${dt(s.ts)}</b><div class="sub">Submitted ${tm(s.ts)} · ${sumLine(s)}</div></div></div>`).join(''):'<div class="empty">No submissions yet.</div>';
+ $('mine').innerHTML=sh.length?sh.slice(0,10).map(s=>`<div class="row"><div><b>${dt(s.start)}</b><div class="sub">${tm(s.start)} to ${s.end?tm(s.end):'now'}</div></div><span class="t">${s.end?dur(s.end-s.start):'In progress'}</span></div>`).join(''):'<div class="empty">No shifts yet.</div>'}
+
+/* ---- reports ---- */
+const reportHTML=r=>`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> · ${esc(r.bname||'')}${r.to?' · to <b>'+esc(r.to.name)+'</b>':''}</span><span>${dt(r.ts)} ${tm(r.ts)}</span></div><p>${esc(r.text||'')}</p>${r.hasPhoto?`<button class="link" data-ph="${esc(r.uid)}|${esc(r.id)}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${r.done?'ok':''}">${r.done?'Fixed':'Open'}</span>${adminOn()?`<button class="link" data-fix="${esc(r.uid)}|${esc(r.id)}" data-d="${r.done?1:0}">${r.done?'Reopen':'Mark fixed'}</button>`:''}</div></div>`;
+const inboxHTML=x=>`<div class="rep"><div class="meta"><span><b>${esc(x.from||'Someone')}</b> · ${esc(x.bname||'')}</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><p>${esc(x.text||'')}</p>${x.hasPhoto?`<button class="link" data-iph="${esc(x.id)}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${x.done?'ok':''}">${x.done?'Done':'New'}</span><button class="link" data-idone="${esc(x.id)}" data-d="${x.done?1:0}">${x.done?'Reopen':'Mark done'}</button></div></div>`;
+function fillTo(){const el=$('rto');if(!el||!me)return;const cur=el.value;
+ const named=dir.filter(d=>d.uid&&d.uid!==uid).map(d=>({uid:d.uid,name:d.name||d.key})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ const have=new Set(named.map(x=>String(x.name).toLowerCase())),mineR=rosterName(me.name);
+ const unsigned=Object.keys(ROSTER).filter(r=>!have.has(r.toLowerCase())&&r!==mineR);
+ el.innerHTML='<option value="">Supervisor only</option>'+named.map(p=>`<option value="${esc(p.uid)}|${esc(p.name)}">${esc(p.name)}</option>`).join('')+unsigned.map(n=>`<option disabled>${esc(n)} (not signed in yet)</option>`).join('');
+ if([...el.options].some(o=>o.value===cur))el.value=cur}
+function repList(){const rs=log.filter(x=>x.type==='report').slice(0,30);$('replist').innerHTML=rs.length?rs.map(reportHTML).join(''):'<div class="empty">You have not sent any reports yet.</div>';
+ $('inboxc').hidden=!inboxItems.length;$('inbox').innerHTML=inboxItems.map(inboxHTML).join('');fillTo()}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('read'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('img'));im.onload=()=>{let m=1000,d;for(let n=0;n<4;n++){const s=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.72;d=c.toDataURL('image/jpeg',q);while(d.length>170000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}if(d.length<=170000)return res(d);m=Math.round(m*.75)}rej(new Error('big'))};im.src=r.result};r.readAsDataURL(file)})}
+async function gotPhoto(f){if(!f)return;$('re').textContent='';try{photo=await shrink(f);$('pimg').src=photo;$('prev2').hidden=false}catch(e){photo=null;$('prev2').hidden=true;$('re').textContent='Could not use that photo. Try taking it again.'}}
+async function sendReport(){const text=$('rt').value.trim();const b=+$('rb').value;
+ if(!text&&!photo){$('re').textContent='Write what happened or add a photo.';return}
+ if(!text){$('re').textContent='Write a short comment about what happened.';return}
+ $('send').disabled=true;$('re').textContent='';const id=rid('r'),tv=$('rto').value,k=tv.indexOf('|'),tu=k>0?tv.slice(0,k):null,tn=k>0?tv.slice(k+1):null,ts=Date.now();
+ try{if(photo)await myRef.collection('photos').doc(id).set({d:photo});
+  await logCol().doc(id).set({type:'report',uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false,to:tu?{uid:tu,name:tn}:null});
+  if(tu){if(photo)await db.collection('inbox/'+tu+'/photos').doc(id).set({d:photo});await db.collection('inbox/'+tu+'/items').doc(id).set({from:me.name,fromUid:uid,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false})}
+  $('rt').value='';photo=null;$('prev2').hidden=true;$('pimg').removeAttribute('src');$('re').style.color='var(--ok)';$('re').textContent=tu?'Report sent to '+tn+'.':'Report sent.';setTimeout(()=>{$('re').textContent='';$('re').style.color=''},3000)}
+ catch(e){$('re').textContent='Could not send the report. Check your connection and try again.'}
+ $('send').disabled=!canW}
+
+/* ---- admin ---- */
+const bldsOf=p=>{const r=rosterName(p.name);return r?(!ROSTER[r].length?'No buildings':ROSTER[r].length>8?'All buildings':ROSTER[r].map(g=>NAMES[g]).join(', ')):(p.all?'All buildings':(NAMES[p.bld]||'No building'))};
+function feedHTML(x){const who=esc(x.name||'Someone');
+ if(x.type==='report')return reportHTML(x);
+ if(x.type==='shift')return `<div class="rep"><div class="meta"><span><b>${who}</b> ${x.end?'worked a shift':'started a shift'}</span><span>${dt(x.start)} ${tm(x.start)}</span></div><div class="sub">${x.end?tm(x.start)+' to '+tm(x.end)+' · '+dur(x.end-x.start):'In progress'}</div></div>`;
+ if(x.type==='submit'){const li=a=>a.map(i=>`<li>${esc(flat[i]?flat[i].t:'')}</li>`).join('');
+  return `<div class="rep"><div class="meta"><span><b>${who}</b> submitted work</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><div class="sub">${esc(sumLine(x))}${x.shiftStart?' · shift '+dur((x.shiftEnd||x.ts)-x.shiftStart):''}</div><details><summary>See tasks</summary>${x.sum.map(b=>`<h3 style="margin-top:10px">${esc(NAMES[b.g])}</h3><div class="sub">Done (${b.done.length})</div><ul>${li(b.done)}</ul>${b.missed.length?`<div class="sub">Not done (${b.missed.length})</div><ul>${li(b.missed)}</ul>`:''}`).join('')}</details></div>`}
+ return ''}
+function accessHTML(){const locked=auth&&auth.mode==='locked',own=locked&&auth.owner===uid,gr=(auth&&auth.grants)||[];
+ if(!locked)return `<h2>Supervisor access</h2><div class="sub">This section is open to everyone who has Editor access. When you hand over to the supervisor, the supervisor taps Lock. After that only the supervisor decides who can open it.</div><div class="ctl"><button class="btn pri" data-lock="1">Lock to my account</button></div>`;
+ if(own){const o=Object.entries(people).filter(([id])=>id!==uid);return `<h2>Supervisor access</h2><div class="sub">Locked to you. Only the people you switch on can open this section.</div>${o.length?o.map(([id,p])=>{const on=gr.includes(id);return `<div class="row"><div><b>${esc(p.name)}</b><div class="sub">${esc(shiftLabel(p)||'')}</div></div><button class="btn${on?' pri':''}" data-grant="${esc(id)}" data-on="${on?1:0}" aria-pressed="${on}">${on?'Can open':'Give access'}</button></div>`}).join(''):'<div class="empty">Nobody else has signed in yet.</div>'}<div class="note">They also need Editor access in this page's Share menu, or they will see no data.</div><div class="ctl"><button class="btn" data-unlock="1">Unlock</button></div>`}
+ return `<h2>Supervisor access</h2><div class="sub">Locked to ${esc(auth.ownerName||'another person')}. They gave you access.</div>`}
+
+function arm(b){if(b.dataset.armed)return true;b.dataset.armed='1';b.dataset.t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=b.dataset.t}},4000);return false}
+let shown=[];
+async function delItem(u,id,type,tou){await peopleCol.doc(u).collection('log').doc(id).delete();
+ if(type==='report'){try{await peopleCol.doc(u).collection('photos').doc(id).delete()}catch(e){}
+  if(tou){try{await db.doc('inbox/'+tou+'/items/'+id).delete()}catch(e){}try{await db.doc('inbox/'+tou+'/photos/'+id).delete()}catch(e){}}}
+ if(allLogs[u])allLogs[u]=allLogs[u].filter(x=>x.id!==id)}
+async function removePerson(u){const p=people[u]||{};const lg=peopleCol.doc(u).collection('log');
+ const ls=await lg.get();for(const d of ls.docs){const x=d.data();await delItem(u,d.id,x.type,x.to&&x.to.uid)}
+ try{const ph=await peopleCol.doc(u).collection('photos').get();for(const d of ph.docs)await peopleCol.doc(u).collection('photos').doc(d.id).delete()}catch(e){}
+ try{const it=await db.collection('inbox/'+u+'/items').get();for(const d of it.docs){await db.doc('inbox/'+u+'/items/'+d.id).delete();try{await db.doc('inbox/'+u+'/photos/'+d.id).delete()}catch(e){}}}catch(e){}
+ try{await db.collection('claims').doc(claimKey(p.name||'')).delete()}catch(e){}
+ delete allLogs[u];try{await db.doc('members/'+u).delete()}catch(e){}await peopleCol.doc(u).delete()}
+async function endShiftFor(u){const p=people[u]||{},now=Date.now();
+ if(p.shiftId)await peopleCol.doc(u).collection('log').doc(p.shiftId).set({type:'shift',uid:u,name:p.name,ts:p.shiftStart,start:p.shiftStart,end:now,bld:p.bld==null?null:p.bld});
+ await peopleCol.doc(u).update({onShift:false,shiftStart:null,shiftId:null})}
+/* ---- roster admin ---- */
+let rEdit=null;
+const bsum=a=>!a.length?'No buildings':a.length>=NAMES.length?'All buildings':a.map(g=>NAMES[g]).join(', ');
+async function ensureSeed(){if(seeded)return;for(const [name,sh,bld] of DEF_ROSTER)await db.collection('roster').doc(slugOf(name)).set({name,sh,bld,until:null,ts:Date.now()});await db.collection('roster').doc('_cfg').set({seeded:true,selfAdd:true,ts:Date.now()});seeded=true}
+function renderRoster(){const el=$('adm-roster');if(!el||!adminOn())return;
+ if(rEdit){const e=rEdit;el.innerHTML=`<h3>${e.isNew?'Add person':'Edit '+esc(e.name)}</h3><label class="f" for="re-name">Name</label><input type="text" id="re-name" maxlength="40" value="${esc(e.name)}"${e.isNew?'':' disabled'}><label class="f">Shift</label><div class="chips" id="re-sh">${['Evening','Day','Cover','Supervisor'].map(k=>`<button class="chip${e.sh===k?' sel':''}" data-rsh="${k}" aria-pressed="${e.sh===k}">${k}</button>`).join('')}</div>${e.sh==='Supervisor'?'<div class="note">Supervisors do not need buildings. Admin access comes from the admin email, not from here.</div>':`<label class="f">Buildings (<button class="link" data-rall="1">All</button> <button class="link" data-rall="0">None</button>)</label><div class="chips" id="re-b">${NAMES.map((n,i)=>`<button class="chip${e.bld.has(i)?' sel':''}" data-rb="${i}" aria-pressed="${e.bld.has(i)}">${esc(n)}</button>`).join('')}</div>`}<label class="f" for="re-email">Lock this name to an email (optional)</label><input type="email" id="re-email" maxlength="120" value="${esc(e.email||'')}" placeholder="name@gmail.com"><div class="note">If you add an email, only that account can use this name.</div><label class="f" for="re-until">Access ends on (optional)</label><input type="date" id="re-until" value="${esc(e.until||'')}"><div class="note">For cover staff, set the last day they can work. After that day they can still sign in but have no buildings.</div><div class="err" id="re-err" role="alert"></div><div class="ctl"><button class="btn pri" id="re-save">Save</button><button class="btn" id="re-cancel">Cancel</button></div>`;return}
+ const t=todayS();const names=Object.keys(ROSTER).sort((a,b)=>(ROSTMETA[a].sh===ROSTMETA[b].sh?a.localeCompare(b):ROSTMETA[a].sh.localeCompare(ROSTMETA[b].sh)));
+ const have=new Set(Object.keys(ROSTER).map(n=>n.toLowerCase()));
+ const extra=Object.values(people).filter(p=>p&&p.name&&!rosterName(p.name));
+ let h=(seeded?'':'<div class="note">This is the built-in crew list. It is saved to the database the first time you add, edit or remove someone.</div>')+
+ `<div class="row"><div><b>New people can add themselves</b><div class="sub">${selfAdd?'On. Anyone with the crew code can add their own name and see every building.':'Off. Only people you add below can sign in with a name.'}</div></div><button class="btn${selfAdd?' pri':''}" data-selfadd="1" aria-pressed="${selfAdd}">${selfAdd?'On':'Off'}</button></div>`+
+ (names.length?names.map(n=>{const m=ROSTMETA[n];return `<div class="row"><div><b>${esc(n)}</b> <span class="tag ok">${esc(m.sh)}</span>${m.ended?' <span class="tag">Access ended</span>':''}<div class="sub">${esc(m.sh==='Supervisor'?'No buildings':bsum(m.raw))}${m.until?' · until '+esc(m.until):''}${m.email?' · locked to '+esc(m.email):''}</div></div><div><button class="link" data-redit="${esc(slugOf(n))}">Edit</button><button class="link bad" data-rdel="${esc(slugOf(n))}">Remove</button></div></div>`}).join(''):'<div class="empty">Nobody on the crew list.</div>')+
+ `<div class="ctl"><button class="btn pri" data-radd="">Add person</button></div>`+
+ (extra.length?`<h3 style="margin-top:16px">Added themselves</h3><div class="sub">These names are not on your crew list. Set their buildings to control what they can open.</div>`+extra.map(p=>`<div class="row"><div><b>${esc(p.name)}</b> <span class="tag">${esc(shiftLabel(p)||'New')}</span><div class="sub">${p.all?'All buildings':'No buildings'}</div></div><button class="link" data-radd="${esc(p.name)}|${esc(p.sh||'Evening')}">Set buildings</button></div>`).join(''):'');
+ el.innerHTML=h}
+function rosterClick(e){const el=e.target.closest('button');if(!el)return;const d=el.dataset;
+ const open=(o)=>{rEdit=o;renderRoster()};
+ if('radd' in d){const [nm,sh]=d.radd.split('|');open({isNew:true,id:null,name:nm||'',sh:sh||'Cover',bld:new Set(),until:'',email:''});return}
+ if(d.redit){const n=Object.keys(ROSTER).find(x=>slugOf(x)===d.redit),m=ROSTMETA[n];open({isNew:false,id:d.redit,name:n,sh:m.sh,bld:new Set(m.raw),until:m.until||'',email:m.email||''});return}
+ if(d.rdel){if(!arm(el))return;el.disabled=true;ensureSeed().then(()=>db.collection('roster').doc(d.rdel).delete()).catch(()=>{el.disabled=false;alert_('Could not remove.')});return}
+ if(d.selfadd){el.disabled=true;ensureSeed().then(()=>db.collection('roster').doc('_cfg').set({seeded:true,selfAdd:!selfAdd,ts:Date.now()})).catch(()=>{el.disabled=false;alert_('Could not change this setting.')});return}
+ if(!rEdit)return;
+ if(d.rsh){rEdit.sh=d.rsh;renderRoster();return}
+ if(d.rb!=null){const i=+d.rb;rEdit.bld.has(i)?rEdit.bld.delete(i):rEdit.bld.add(i);renderRoster();return}
+ if(d.rall!=null){rEdit.bld=new Set(d.rall==='1'?ALL15:[]);renderRoster();return}
+ if(el.id==='re-cancel'){rEdit=null;renderRoster();return}
+ if(el.id==='re-save'){const err=m=>{$('re-err').textContent=m};const nm=rEdit.name.trim().replace(/\s+/g,' ');if(nm.length<2){err('Type a name.');return}
+  if(rEdit.isNew&&rosterName(nm)){err(nm+' is already on the crew list.');return}
+  const id=rEdit.isNew?slugOf(nm):rEdit.id,bld=rEdit.sh==='Supervisor'?[]:[...rEdit.bld].sort((a,b)=>a-b);
+  el.disabled=true;ensureSeed().then(()=>db.collection('roster').doc(id).set({name:nm,sh:rEdit.sh,bld,until:rEdit.until||null,email:String(rEdit.email||'').trim().toLowerCase(),ts:Date.now()})).then(()=>{rEdit=null;renderRoster()}).catch(()=>{el.disabled=false;err('Could not save. Check your connection.')})}}
+function rosterInput(e){if(!rEdit)return;if(e.target.id==='re-name')rEdit.name=e.target.value;if(e.target.id==='re-until')rEdit.until=e.target.value;if(e.target.id==='re-email')rEdit.email=e.target.value}
+function adminView(){if(!adminOn())return;{const rr=$('adm-roster');if(rr&&!rr.__w){rr.__w=1;rr.addEventListener('click',rosterClick);rr.addEventListener('input',rosterInput)}if(!rEdit)renderRoster()}$('acc').innerHTML=accessHTML();const ppl=Object.entries(people).map(([id,p])=>({id,...p})).sort((a,b)=>(b.onShift?1:0)-(a.onShift?1:0)||String(a.name).localeCompare(String(b.name)));
+ const on=ppl.filter(p=>p.onShift);
+ $('adm-crew').innerHTML=ppl.length?ppl.map(p=>`<div class="row"><div><b>${esc(p.name)}</b> ${shiftLabel(p)?`<span class="tag ok">${esc(shiftLabel(p))}</span>`:''}<button class="link" data-rel="${esc(p.id)}|${esc(claimKey(p.name))}">Release name</button> <button class="link bad" data-rm="${esc(p.id)}">Remove and delete data</button><div class="sub">${esc(p.email||'No email')} · ${esc(bldsOf(p))}</div></div></div>`).join(''):'<div class="empty">Nobody has signed in yet.</div>';
+ $('adm-on').innerHTML=(on.length?on.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><div class="sub">${esc(bldsOf(p))} · since ${tm(p.shiftStart)}</div></div><span class="t" data-since="${p.shiftStart}">${hms(Date.now()-p.shiftStart)}</span><button class="link bad" data-endsh="${esc(p.id)}">End shift</button></div>`).join(''):'<div class="empty">Nobody is on shift right now.</div>')+(ppl.length>on.length?`<div class="note">Not on shift: ${ppl.filter(p=>!p.onShift).map(p=>esc(p.name)).join(', ')}</div>`:'');
+ const chip=(a,k,l,on)=>`<button class="chip${on?' sel':''}" data-${a}="${esc(k)}" aria-pressed="${on}">${esc(l)}</button>`;
+ $('adm-p').innerHTML=chip('af','','Everyone',af==='')+ppl.map(p=>chip('af',p.id,p.name,af===p.id)).join('');
+ $('adm-t').innerHTML=[['all','All'],['submit','Submitted work'],['report','Reports'],['shift','Shifts']].map(([k,l])=>chip('at',k,l,at===k)).join('');
+ let items=[];for(const id in allLogs)if(!af||af===id)items=items.concat(allLogs[id]);
+ if(at!=='all')items=items.filter(x=>x.type===at);
+ items.sort((a,b)=>b.ts-a.ts);items=items.slice(0,60);
+ shown=items;$('adm-feed').innerHTML=items.length?`<div class="admbar"><span class="sub">Showing ${items.length}</span><button class="link bad" data-delall="1">Delete all shown (${items.length})</button></div>`+items.map(x=>`<div>${feedHTML(x)}<div class="delrow"><button class="link bad" data-del="${esc(x.uid)}|${esc(x.id)}|${esc(x.type)}|${esc(x.to&&x.to.uid||'')}">Delete</button></div></div>`).join(''):'<div class="empty">Nothing here yet.</div>'}
+function ensureSubs(){Object.keys(people).slice(0,20).forEach(id=>{if(subsOn[id])return;
+ subsOn[id]=peopleCol.doc(id).collection('log').orderBy('ts','desc').limit(60).onSnapshot(s=>{allLogs[id]=s.docs.map(d=>({id:d.id,uid:id,...d.data()}));if(view==='admin')adminView()},()=>{})})}
+
+/* ---- shell ---- */
+function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
+function renderAll(){if(!me||!me.ok)return;$('admtab').hidden=!adminOn();if(view==='admin'&&!adminOn())view='site';$('who').hidden=false;$('who').innerHTML='<span class="av">'+esc(me.name.trim().charAt(0).toUpperCase())+'</span><span>'+esc(me.name)+'</span>';shiftBar();
+ if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='report')repList();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
+function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+ $('who').onclick=()=>{$('pn').value=me.name;show('prof')};
+ $('pc').onclick=()=>show('site');
+ $('po').onclick=async()=>{if(me&&me.onShift){$('pe').textContent='End your shift before you sign out.';return}try{await myRef.update({ok:false})}catch(e){$('pe').textContent='Could not sign out. Try again.'}};
+
+ $('ps').onclick=async()=>{const n=$('pn').value.trim();if(n.length<2){$('pe').textContent='Enter your name (at least 2 letters).';return}$('pe').textContent='';try{await myRef.update({name:n});show('site')}catch(e){$('pe').textContent='Could not save. Try again.'}};
+ $('rb').innerHTML=NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+ $('cam').onclick=()=>$('rf').click();$('gal').onclick=()=>$('rg').click();
+ $('rf').onchange=e=>{gotPhoto(e.target.files[0]);e.target.value=''};$('rg').onchange=e=>{gotPhoto(e.target.files[0]);e.target.value=''};
+ $('prm').onclick=()=>{photo=null;$('prev2').hidden=true};
+ $('rt').oninput=()=>{$('re').textContent=''};
+ $('send').onclick=sendReport;
+ $('prev').onclick=()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()-1);renderAll()};
+ $('next').onclick=()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);renderAll()};
+ $('today').onclick=()=>{day=new Date();day.setHours(0,0,0,0);renderAll()};
+ $('day').onchange=e=>{const v=e.target.value;if(v){const p=v.split('-');day=new Date(+p[0],+p[1]-1,+p[2]);renderAll()}};
+ bindDrag();
+ $('invu').value=APP_URL;$('invm').value=invMsg();
+ const inv=m=>{$('inve').textContent=m;setTimeout(()=>{$('inve').textContent=''},3500)};
+ const cp=async(t,el)=>{try{await navigator.clipboard.writeText(t);inv('Copied.')}catch(e){let ok=false;try{el.focus();el.select();ok=document.execCommand('copy')}catch(x){}inv(ok?'Copied.':'Could not copy. Press and hold the text to copy it.')}};
+ $('invc').onclick=()=>cp(APP_URL,$('invu'));$('invmc').onclick=()=>cp(invMsg(),$('invm'));
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ph]');if(b){const[u,id]=b.dataset.ph.split('|');b.disabled=true;try{const sn=await db.doc('people/'+u+'/photos/'+id).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Photo with report';b.nextElementSibling.appendChild(im);b.remove()}else{b.textContent='Photo not found'}}catch(x){b.disabled=false;b.textContent='Could not load. Tap to retry'}return}
+  const f=e.target.closest('[data-fix]');if(f){const[u,id]=f.dataset.fix.split('|');f.disabled=true;try{await peopleCol.doc(u).collection('log').doc(id).update(f.dataset.d==='1'?{done:false}:{done:true,doneBy:me.name,doneTs:Date.now()})}catch(x){f.disabled=false;alert_('Could not update the report.')}return}
+  const rl=e.target.closest('[data-rel]');if(rl){const[u,n]=rl.dataset.rel.split('|');rl.disabled=true;try{await db.collection('claims').doc(n).delete();await peopleCol.doc(u).update({ok:false})}catch(x){rl.disabled=false;alert_('Could not release the name.')}return}
+  const dl=e.target.closest('[data-del]');if(dl){if(!arm(dl))return;const[u,id,t,to]=dl.dataset.del.split('|');dl.disabled=true;try{await delItem(u,id,t,to);adminView()}catch(x){dl.disabled=false;alert_('Could not delete.')}return}
+  const da=e.target.closest('[data-delall]');if(da){if(!arm(da))return;da.disabled=true;try{for(const x of shown.slice())await delItem(x.uid,x.id,x.type,x.to&&x.to.uid)}catch(x){alert_('Some items could not be deleted.')}adminView();return}
+  const rm=e.target.closest('[data-rm]');if(rm){if(!arm(rm))return;rm.disabled=true;try{await removePerson(rm.dataset.rm)}catch(x){rm.disabled=false;alert_('Could not remove this person.')}return}
+  const es=e.target.closest('[data-endsh]');if(es){if(!arm(es))return;es.disabled=true;try{await endShiftFor(es.dataset.endsh)}catch(x){es.disabled=false;alert_('Could not end the shift.')}return}
+  const lk=e.target.closest('[data-lock],[data-unlock]');if(lk){if(!lk.dataset.armed){lk.dataset.armed='1';lk.dataset.t=lk.textContent;lk.textContent='Tap again to confirm';setTimeout(()=>{if(lk.isConnected){delete lk.dataset.armed;lk.textContent=lk.dataset.t}},4000);return}
+   lk.disabled=true;try{await db.collection('meta').doc('auth').set(lk.dataset.lock?{mode:'locked',owner:uid,ownerName:me.name,grants:[],ts:Date.now()}:{mode:'open',ts:Date.now()})}catch(x){lk.disabled=false;alert_('Could not change the lock.')}return}
+  const gb=e.target.closest('[data-grant]');if(gb){const id=gb.dataset.grant,cur=((auth&&auth.grants)||[]).filter(x=>x!==id);if(gb.dataset.on!=='1')cur.push(id);gb.disabled=true;try{await db.collection('meta').doc('auth').update({grants:cur})}catch(x){gb.disabled=false;alert_('Could not change access.')}return}
+  const ip=e.target.closest('[data-iph]');if(ip){const id=ip.dataset.iph;ip.disabled=true;try{const sn=await db.doc('inbox/'+uid+'/photos/'+id).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Photo with report';ip.nextElementSibling.appendChild(im);ip.remove()}else{ip.textContent='Photo not found'}}catch(x){ip.disabled=false;ip.textContent='Could not load. Tap to retry'}return}
+  const idn=e.target.closest('[data-idone]');if(idn){idn.disabled=true;try{await db.doc('inbox/'+uid+'/items/'+idn.dataset.idone).update(idn.dataset.d==='1'?{done:false}:{done:true,doneTs:Date.now()})}catch(x){idn.disabled=false;alert_('Could not update.')}return}
+  const p=e.target.closest('[data-af]');if(p){af=p.dataset.af;adminView();return}const t=e.target.closest('[data-at]');if(t){at=t.dataset.at;adminView()}});
+ setInterval(()=>{document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hms(Date.now()-(+e.dataset.since))})},1000)}
+let wired=false;
+async function init(){
+ let u=null;
+ try{const c=window.claude;if(c&&c.use){u=await c.use('user');uid=u?await u.id():null;if(u&&u.can){const w=await u.can('data.write');canW=w!==false}if(u&&u.canEdit)admin=(await u.canEdit())===true;db=await c.use('db')}}catch(e){}
+ if(!db||!uid){gate('nodb','<h2>Sign in to use this app</h2><p>Open the link while signed in to Claude. Your profile, shifts and reports are saved to your account.</p>');return}
+ peopleCol=db.collection('people');myRef=peopleCol.doc(uid);
+ db.collection('roster').onSnapshot(sn=>{const l=[];let cfg=null;sn.docs.forEach(d=>{const x=d.data();if(d.id==='_cfg')cfg=x;else if(x&&x.name)l.push(x)});seeded=!!(cfg&&cfg.seeded);selfAdd=!cfg||cfg.selfAdd!==false;applyRoster(seeded?l:null);if(me&&me.ok){if(sel!=null&&!myBlds().includes(sel)&&myBlds().length)sel=myBlds()[0];renderAll()}if(rEdit==null)renderRoster()},()=>{});
+ const slow=setTimeout(()=>{if(!peopleReady)gate('slow','<h2>Still connecting…</h2><p>The saved data can not be reached yet. This page keeps trying.</p>')},10000);
+ const bad=()=>{clearTimeout(slow);gate('bad','<h2>Connection lost</h2><p>Reload the page to try again.</p>')};
+ const afterPeople=()=>{clearTimeout(slow);me=people[uid]||null;
+  if(!me||!me.ok){login();return}
+  subTicks();setLog();
+  if(adminOn())ensureSubs();
+  const first=gateKind!=='app';if(first){gate('app','');if(!wired){wire();wired=true}$('admtab').hidden=!adminOn();if(sel==null)sel=me.bld!=null?me.bld:(myBlds()[0]!=null?myBlds()[0]:null);$('ro').hidden=canW;show('site')}else renderAll()};
+ if(admin)peopleCol.onSnapshot(s=>{if(!peopleReady&&s.metadata.fromCache&&navigator.onLine)return;peopleReady=true;people={};s.docs.forEach(d=>{people[d.id]=d.data()});afterPeople()},bad);
+ else myRef.onSnapshot(s=>{if(!peopleReady&&s.metadata.fromCache&&navigator.onLine)return;peopleReady=true;people=s.exists?{[uid]:s.data()}:{};afterPeople()},bad);
+ subBad=bad;
+ if(admin)db.collection('meta').doc('auth').onSnapshot(sn=>{auth=sn.exists?sn.data():null;authReady=true;if(me&&me.ok){if(adminOn())ensureSubs();renderAll()}},()=>{authReady=true;if(me&&me.ok)renderAll()});
+ db.collection('claims').onSnapshot(sn=>{dir=sn.docs.map(d=>({key:d.id,...d.data()}));fillTo()},()=>{});
+ db.collection('inbox/'+uid+'/items').orderBy('ts','desc').limit(50).onSnapshot(sn=>{inboxItems=sn.docs.map(d=>({id:d.id,...d.data()}));if(me&&me.ok)renderAll()},()=>{});
+ myRef.collection('log').orderBy('ts','desc').limit(80).onSnapshot(s=>{logAll=s.docs.map(d=>({id:d.id,uid,...d.data()}));setLog();if(me)renderAll()},()=>{})}
+init();
+</script>
+</body></html>
