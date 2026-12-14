@@ -255,11 +255,15 @@ header .sub{color:rgba(255,255,255,.88)}
   <div class="card">
    <h2>Report a problem</h2>
    <label class="f" for="rb">Building</label><select id="rb"></select>
-   <label class="f" for="rto">Send to</label><select id="rto"><option value="">Supervisor</option></select><div class="note">The supervisor and admin see every report. To send it to one person instead, pick their name. They will see it under "For you".</div>
+   <style>.checks{display:grid;gap:6px;margin-top:6px}.chk{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}.chk input{width:22px;height:22px;accent-color:#0A7C94;flex:none}.chk.dis{opacity:.5;cursor:default}.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.th{position:relative}.th img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}.th button{position:absolute;top:3px;right:3px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;border:0;font-size:18px;line-height:1;cursor:pointer}.phbox img{display:block;max-width:100%;margin-top:8px;border-radius:12px}
+.chatbox{max-height:52vh;overflow:auto;display:grid;gap:10px;padding:4px 2px;margin:8px 0}.msg{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface)}.msg.me{background:#E4F6F9;border-color:#BDE8F0}.msg .mh{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted,#5a6b72)}.msg .mh b{color:var(--ink,#0f2a33)}.msg .mh .tt{margin-left:auto}.msg .mt{margin-top:6px;white-space:pre-wrap;word-break:break-word;font-size:15px}.msg .av{width:26px;height:26px;font-size:12px}.dsep{text-align:center;font-size:12px;color:var(--muted,#5a6b72);margin:4px 0}#chatin{min-height:70px}</style>
+   <div class="f" id="rtol">Send to</div>
+   <div class="checks" id="rto" role="group" aria-labelledby="rtol"></div>
+   <div class="note">Tick everyone who should get this report. You can tick more than one. The admin always sees every report.</div>
    <label class="f" for="rt">What happened?</label><textarea id="rt" placeholder="For example: door lock broken, bin overflowing, spill in lunchroom"></textarea>
    <div class="ctl"><button class="btn" id="cam">Take photo</button><button class="btn" id="gal">Choose photo</button></div>
-   <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rg" accept="image/*" hidden>
-   <div class="prev" id="prev2" hidden><img id="pimg" alt="Photo to send"><button class="link" id="prm">Remove photo</button></div>
+   <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rg" accept="image/*" multiple hidden>
+   <div class="thumbs" id="thumbs"></div><div class="note" id="pcount">Up to 4 photos. Take the same spot from different angles.</div>
    <div class="err" id="re" role="alert"></div>
    <div class="ctl"><button class="btn pri" id="send">Send report</button></div>
   </div>
@@ -285,6 +289,13 @@ header .sub{color:rgba(255,255,255,.88)}
   <div class="card"><h2>On shift now</h2><div id="adm-on"></div></div>
   <div class="card"><h2>Work and reports</h2><div class="chips" id="adm-p" role="group" aria-label="Filter by person"></div><div class="chips" id="adm-t" role="group" aria-label="Filter by type" style="margin-top:8px"></div><div id="adm-feed"></div></div>
  </section>
+ <section id="v-chat" hidden>
+  <div class="card"><h2>Group messages</h2><div class="note">Everyone in the crew can read these. You see messages sent after you joined.</div>
+   <div class="chatbox" id="chatlist" role="log" aria-live="polite"></div>
+   <label class="f" for="chatin">Message</label><textarea id="chatin" maxlength="1000" placeholder="Write a message for the crew"></textarea>
+   <div class="err" id="chate" role="alert"></div>
+   <div class="ctl"><button class="btn pri" id="chatsend">Send</button></div></div>
+ </section>
  <section id="v-sup" hidden>
   <div class="card"><h2>On shift now</h2><div id="sup-on"></div></div>
   <div class="card"><h2>Reports</h2><div id="sup-rep"></div></div>
@@ -293,7 +304,7 @@ header .sub{color:rgba(255,255,255,.88)}
  <section id="v-prof" hidden>
   <div class="card"><h2>My profile</h2>
    <style>.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.big{width:76px;height:76px;font-size:30px}.avrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}.avrow .ctl{margin:0;flex-wrap:wrap}.row>.av{margin-right:10px}</style>
-   <div class="avrow"><span id="pavw"></span><div class="ctl"><button class="btn" id="pcam" type="button">Take photo</button><button class="btn" id="pgal" type="button">Choose photo</button><button class="btn" id="prm" type="button" hidden>Remove</button></div></div>
+   <div class="avrow"><span id="pavw"></span><div class="ctl"><button class="btn" id="pcam" type="button">Take photo</button><button class="btn" id="pgal" type="button">Choose photo</button><button class="btn" id="pprm" type="button" hidden>Remove</button></div></div>
    <input type="file" id="pf1" accept="image/*" capture="user" hidden><input type="file" id="pf2" accept="image/*" hidden>
    <label class="f" for="pn">Name</label><input type="text" id="pn" maxlength="40">
    <div class="err" id="pe" role="alert"></div>
@@ -306,6 +317,7 @@ header .sub{color:rgba(255,255,255,.88)}
   <button role="tab" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></svg>Checklist</button>
   <button role="tab" data-t="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>Reports<i class="badge" id="bdg" hidden></i></button>
   <button role="tab" data-t="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+  <button role="tab" data-t="chat" id="chattab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<i class="badge" id="bdgc" hidden></i></button>
   <button role="tab" data-t="sup" id="suptab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Supervisor</button>
   <button role="tab" data-t="admin" id="admtab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Admin</button>
  </div></nav>
@@ -376,7 +388,7 @@ function subTicks(){const k=claimKey(me.name);if(k===ticksKey)return;ticksKey=k;
  ticksUnsub=ticksCol.onSnapshot(s=>{if(!ticksReady&&s.metadata.fromCache&&navigator.onLine)return;const n={};s.docs.forEach(d=>{const p=(d.data()||{}).p;if(p)for(const key in p)n[key]=new Set(p[key])});ticks=n;ticksReady=true;if(me&&me.ok)renderAll()},subBad||(()=>{}))}
 let me=null,people={},log=[],ticks={},ticksReady=false,peopleReady=false,admin=false,allLogs={},subsOn={},af='',at='all',subArm=false;
 const YAW0=.18,ZOOM0=1.2;
-let zoom=ZOOM0,fx=1100,fy=780,sel=null,ctab='daily',view='site',yaw=YAW0,photo=null,endArm=false,gateKind='';
+let zoom=ZOOM0,fx=1100,fy=780,sel=null,ctab='daily',view='site',yaw=YAW0,photo=null,photos=[],endArm=false,gateKind='';
 function monday(d){const m=new Date(d);m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
 function keyFor(t,d){const y=d.getFullYear(),mo=d.getMonth();switch(t.kind){case 'd':return 'd'+fmt(d);case 'w':return 'w'+fmt(monday(d));case 'm':return 'm'+y+'-'+pad(mo+1);case 'q':return 'q'+y+'-'+(Math.floor(mo/3)+1);case 'h':return 'h'+y+'-'+(mo<6?1:2);default:return 'y'+y}}
 function docOf(k){const t=k[0],r=k.slice(1);if(t==='d'||t==='w'||t==='m')return 't'+r.slice(0,7);const y=r.slice(0,4);if(t==='q')return 't'+y+'-'+pad((+r.slice(6)-1)*3+1);if(t==='h')return 't'+y+'-'+(r.slice(6)==='1'?'01':'07');return 't'+y+'-01'}
@@ -581,27 +593,34 @@ function history(){const su=log.filter(x=>x.type==='submit'),sh=myShifts();
  $('mine').innerHTML=sh.length?sh.slice(0,10).map(s=>`<div class="row"><div><b>${dt(s.start)}</b><div class="sub">${tm(s.start)} to ${s.end?tm(s.end):'now'}</div></div><span class="t">${s.end?dur(s.end-s.start):'In progress'}</span></div>`).join(''):'<div class="empty">No shifts yet.</div>'}
 
 /* ---- reports ---- */
-const reportHTML=r=>`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> · ${esc(r.bname||'')}${r.to?' · to <b>'+esc(r.to.name)+'</b>':''}</span><span>${dt(r.ts)} ${tm(r.ts)}</span></div><p>${esc(r.text||'')}</p>${r.hasPhoto?`<button class="link" data-ph="${esc(r.uid)}|${esc(r.id)}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${r.done?'ok':''}">${r.done?'Fixed':'Open'}</span>${adminOn()?`<button class="link" data-fix="${esc(r.uid)}|${esc(r.id)}" data-d="${r.done?1:0}">${r.done?'Reopen':'Mark fixed'}</button>`:''}</div></div>`;
-const inboxHTML=x=>`<div class="rep"><div class="meta"><span><b>${esc(x.from||'Someone')}</b> · ${esc(x.bname||'')}</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><p>${esc(x.text||'')}</p>${x.hasPhoto?`<button class="link" data-iph="${esc(x.id)}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${x.done?'ok':''}">${x.done?'Done':'New'}</span><button class="link" data-idone="${esc(x.id)}" data-d="${x.done?1:0}">${x.done?'Reopen':'Mark done'}</button></div></div>`;
-function fillTo(){const el=$('rto');if(!el||!me)return;const cur=el.value;
+const recipTxt=r=>{const a=[];if(r.toSup)a.push('Supervisor');(r.tos||[]).forEach(t=>a.push(t.name));if(!a.length&&r.to)a.push(r.to.name);return a.length?' \u00b7 to <b>'+esc(a.join(', '))+'</b>':''};
+const reportHTML=r=>`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> · ${esc(r.bname||'')}${recipTxt(r)}</span><span>${dt(r.ts)} ${tm(r.ts)}</span></div><p>${esc(r.text||'')}</p>${r.hasPhoto?`<button class="link" data-ph="${esc(r.uid)}|${esc(r.id)}|${r.nph||1}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${r.done?'ok':''}">${r.done?'Fixed':'Open'}</span>${adminOn()?`<button class="link" data-fix="${esc(r.uid)}|${esc(r.id)}" data-d="${r.done?1:0}">${r.done?'Reopen':'Mark fixed'}</button>`:''}</div></div>`;
+const inboxHTML=x=>`<div class="rep"><div class="meta"><span><b>${esc(x.from||'Someone')}</b> · ${esc(x.bname||'')}</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><p>${esc(x.text||'')}</p>${x.hasPhoto?`<button class="link" data-iph="${esc(x.id)}|${x.nph||1}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${x.done?'ok':''}">${x.done?'Done':'New'}</span><button class="link" data-idone="${esc(x.id)}" data-d="${x.done?1:0}">${x.done?'Reopen':'Mark done'}</button></div></div>`;
+function fillTo(){const el=$('rto');if(!el||!me)return;
+ const keep=new Set([...el.querySelectorAll('input:checked')].map(i=>i.value)),first=!el.dataset.init;
  const named=dir.filter(d=>d.uid&&d.uid!==uid).map(d=>({uid:d.uid,name:d.name||d.key})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
  const have=new Set(named.map(x=>String(x.name).toLowerCase())),mineR=rosterName(me.name);
  const unsigned=Object.keys(ROSTER).filter(r=>!have.has(r.toLowerCase())&&r!==mineR);
- el.innerHTML='<option value="">Supervisor</option>'+named.map(p=>`<option value="${esc(p.uid)}|${esc(p.name)}">${esc(p.name)}</option>`).join('')+unsigned.map(n=>`<option disabled>${esc(n)} (not signed in yet)</option>`).join('');
- if([...el.options].some(o=>o.value===cur))el.value=cur}
+ const row=(v,l,dis,on)=>`<label class="chk${dis?' dis':''}"><input type="checkbox" value="${esc(v)}"${dis?' disabled':''}${on?' checked':''}><span>${esc(l)}</span></label>`;
+ el.innerHTML=row('SUP','Supervisor',false,first||keep.has('SUP'))+named.map(p=>row(p.uid+'|'+p.name,p.name,false,keep.has(p.uid+'|'+p.name))).join('')+unsigned.map(n=>row('x'+n,n+' (not signed in yet)',true,false)).join('');el.dataset.init='1'}
 function repList(){const rs=log.filter(x=>x.type==='report').slice(0,30);$('replist').innerHTML=rs.length?rs.map(reportHTML).join(''):'<div class="empty">You have not sent any reports yet.</div>';
  $('inboxc').hidden=!inboxItems.length;$('inbox').innerHTML=inboxItems.map(inboxHTML).join('');fillTo()}
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('read'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('img'));im.onload=()=>{let m=1000,d;for(let n=0;n<4;n++){const s=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.72;d=c.toDataURL('image/jpeg',q);while(d.length>170000&&q>.4){q-=.08;d=c.toDataURL('image/jpeg',q)}if(d.length<=170000)return res(d);m=Math.round(m*.75)}rej(new Error('big'))};im.src=r.result};r.readAsDataURL(file)})}
-async function gotPhoto(f){if(!f)return;$('re').textContent='';try{photo=await shrink(f);$('pimg').src=photo;$('prev2').hidden=false}catch(e){photo=null;$('prev2').hidden=true;$('re').textContent='Could not use that photo. Try taking it again.'}}
+function thumbsRender(){const t=$('thumbs');if(!t)return;t.innerHTML=photos.map((d,i)=>`<div class="th"><img src="${d}" alt="Photo ${i+1}"><button type="button" data-rmph="${i}" aria-label="Remove photo ${i+1}">\u00d7</button></div>`).join('');const full=photos.length>=4;$('cam').disabled=full;$('gal').disabled=full;$('pcount').textContent=photos.length?photos.length+' of 4 photos added.':'Up to 4 photos. Take the same spot from different angles.'}
+async function gotPhoto(f){if(!f)return;$('re').textContent='';if(photos.length>=4){$('re').textContent='You can add up to 4 photos.';return}try{photos.push(await shrink(f));thumbsRender()}catch(e){$('re').textContent='Could not use that photo. Try taking it again.'}}
 async function sendReport(){const text=$('rt').value.trim();const b=+$('rb').value;
- if(!text&&!photo){$('re').textContent='Write what happened or add a photo.';return}
+ const sel=[...document.querySelectorAll('#rto input:checked')].map(i=>i.value);
+ if(!sel.length){$('re').textContent='Tick at least one person to send this to.';return}
+ if(!text&&!photos.length){$('re').textContent='Write what happened or add a photo.';return}
  if(!text){$('re').textContent='Write a short comment about what happened.';return}
- $('send').disabled=true;$('re').textContent='';const id=rid('r'),tv=$('rto').value,k=tv.indexOf('|'),tu=k>0?tv.slice(0,k):null,tn=k>0?tv.slice(k+1):null,ts=Date.now();
- try{if(photo)await myRef.collection('photos').doc(id).set({d:photo});
-  await logCol().doc(id).set({type:'report',uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false,to:tu?{uid:tu,name:tn}:null});
-  if(!tu){try{if(photo)db.collection('supphotos').doc(id).set({uid,d:photo}).catch(()=>{});db.collection('supreports').doc(id).set({uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false}).catch(()=>{})}catch(e){}}
-  if(tu){if(photo)await db.collection('inbox/'+tu+'/photos').doc(id).set({d:photo});await db.collection('inbox/'+tu+'/items').doc(id).set({from:me.name,fromUid:uid,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false})}
-  $('rt').value='';photo=null;$('prev2').hidden=true;$('pimg').removeAttribute('src');$('re').style.color='var(--ok)';$('re').textContent=tu?'Report sent to '+tn+'.':'Report sent.';setTimeout(()=>{$('re').textContent='';$('re').style.color=''},3000)}
+ $('send').disabled=true;$('re').textContent='';
+ const id=rid('r'),ts=Date.now(),toSup=sel.includes('SUP'),tos=sel.filter(v=>v!=='SUP').map(v=>{const k=v.indexOf('|');return{uid:v.slice(0,k),name:v.slice(k+1)}}),n=photos.length,pid=i=>i?id+'-'+(i+1):id;
+ try{for(let i=0;i<n;i++)await myRef.collection('photos').doc(pid(i)).set({d:photos[i]});
+  await logCol().doc(id).set({type:'report',uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:n>0,nph:n,ts,done:false,toSup,tos,to:tos[0]||null});
+  if(toSup){try{for(let i=0;i<n;i++)db.collection('supphotos').doc(pid(i)).set({uid,d:photos[i]}).catch(()=>{});db.collection('supreports').doc(id).set({uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:n>0,nph:n,ts,done:false}).catch(()=>{})}catch(e){}}
+  for(const t of tos){for(let i=0;i<n;i++)await db.collection('inbox/'+t.uid+'/photos').doc(pid(i)).set({d:photos[i]});await db.collection('inbox/'+t.uid+'/items').doc(id).set({from:me.name,fromUid:uid,bld:b,bname:NAMES[b],text,hasPhoto:n>0,nph:n,ts,done:false})}
+  $('rt').value='';photos=[];thumbsRender();$('rto').dataset.init='';fillTo();
+  const names=[...(toSup?['Supervisor']:[]),...tos.map(t=>t.name)];$('re').style.color='var(--ok)';$('re').textContent='Report sent to '+names.join(', ')+'.';setTimeout(()=>{$('re').textContent='';$('re').style.color=''},3500)}
  catch(e){$('re').textContent='Could not send the report. Check your connection and try again.'}
  $('send').disabled=!canW}
 
@@ -618,11 +637,17 @@ function accessHTML(){const locked=auth&&auth.mode==='locked',own=locked&&auth.o
  if(own){const o=Object.entries(people).filter(([id])=>id!==uid);return `<h2>Supervisor access</h2><div class="sub">Locked to you. Only the people you switch on can open this section.</div>${o.length?o.map(([id,p])=>{const on=gr.includes(id);return `<div class="row"><div><b>${esc(p.name)}</b><div class="sub">${esc(shiftLabel(p)||'')}</div></div><button class="btn${on?' pri':''}" data-grant="${esc(id)}" data-on="${on?1:0}" aria-pressed="${on}">${on?'Can open':'Give access'}</button></div>`}).join(''):'<div class="empty">Nobody else has signed in yet.</div>'}<div class="note">They also need Editor access in this page's Share menu, or they will see no data.</div><div class="ctl"><button class="btn" data-unlock="1">Unlock</button></div>`}
  return `<h2>Supervisor access</h2><div class="sub">Locked to ${esc(auth.ownerName||'another person')}. They gave you access.</div>`}
 
+async function getPics(path,id,n){const out=[];for(let i=0;i<(n||1);i++){const sn=await db.doc(path+'/'+(i?id+'-'+(i+1):id)).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,'))out.push(d)}return out}
 function arm(b){if(b.dataset.armed)return true;b.dataset.armed='1';b.dataset.t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=b.dataset.t}},4000);return false}
 let shown=[];
-async function delItem(u,id,type,tou){await peopleCol.doc(u).collection('log').doc(id).delete();
- if(type==='report'){try{await peopleCol.doc(u).collection('photos').doc(id).delete()}catch(e){}try{await db.doc('supreports/'+id).delete()}catch(e){}try{await db.doc('supphotos/'+id).delete()}catch(e){}
-  if(tou){try{await db.doc('inbox/'+tou+'/items/'+id).delete()}catch(e){}try{await db.doc('inbox/'+tou+'/photos/'+id).delete()}catch(e){}}}
+async function delItem(u,id,type,tou){let tos=[],n=1;
+ try{const sn=await peopleCol.doc(u).collection('log').doc(id).get();if(sn.exists){const x=sn.data();tos=(x.tos||[]).map(t=>t.uid);if(!tos.length&&x.to&&x.to.uid)tos=[x.to.uid];n=Math.max(1,x.nph||(x.hasPhoto?1:0))}}catch(e){}
+ if(tou&&!tos.includes(tou))tos.push(tou);
+ await peopleCol.doc(u).collection('log').doc(id).delete();
+ if(type==='report'){const pid=i=>i?id+'-'+(i+1):id;
+  for(let i=0;i<n;i++){try{await peopleCol.doc(u).collection('photos').doc(pid(i)).delete()}catch(e){}try{await db.doc('supphotos/'+pid(i)).delete()}catch(e){}}
+  try{await db.doc('supreports/'+id).delete()}catch(e){}
+  for(const t of tos){try{await db.doc('inbox/'+t+'/items/'+id).delete()}catch(e){}for(let i=0;i<n;i++){try{await db.doc('inbox/'+t+'/photos/'+pid(i)).delete()}catch(e){}}}}
  if(allLogs[u])allLogs[u]=allLogs[u].filter(x=>x.id!==id)}
 async function removePerson(u){const p=people[u]||{};const lg=peopleCol.doc(u).collection('log');
  const ls=await lg.get();for(const d of ls.docs){const x=d.data();await delItem(u,d.id,x.type,x.to&&x.to.uid)}
@@ -669,14 +694,28 @@ function rosterInput(e){if(!rEdit)return;if(e.target.id==='re-name')rEdit.name=e
 /* ---- supervisor: shifts only ---- */
 let actRows=[],stk={id:null,start:0,last:0,hid:0},supReps=[],supRepUnsub=null,supRows=[],supUnsub=null,supF='all',supAdm=null,supList=[];
 const supDur=ms=>{const m=Math.max(0,Math.round(ms/60000));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+let chatRows=[],chatUnsub=null;
+const chatKey=()=>'cr_'+uid;
+const chatSeen=()=>{try{return +localStorage.getItem(chatKey())||0}catch(e){return 0}};
+const chatMark=t=>{try{localStorage.setItem(chatKey(),String(t))}catch(e){}};
+function chatStart(){if(chatUnsub||!me||!uid)return;const since=me.created||0;
+ try{chatUnsub=db.collection('chat').where('ts','>=',since).orderBy('ts','desc').limit(150).onSnapshot(s=>{chatRows=s.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.ts>=(me.created||0)).reverse();if(view==='chat')chatView();chatBadge()},()=>{})}catch(e){}}
+function chatBadge(){const b=$('bdgc');if(!b)return;const last=chatSeen(),n=view==='chat'?0:chatRows.filter(m=>m.uid!==uid&&m.ts>last).length;b.hidden=!n;b.textContent=n>9?'9+':n}
+function chatView(){const el=$('chatlist');if(!el)return;let day='';
+ el.innerHTML=chatRows.length?chatRows.map(m=>{const d=dt(m.ts),sep=d!==day?`<div class="dsep">${esc(d)}</div>`:'';day=d;const mine=m.uid===uid;
+  return sep+`<div class="msg${mine?' me':''}"><div class="mh"><span class="av">${esc(String(m.name||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(m.name||'Someone')}</b><span class="tt">${tm(m.ts)}</span></div><div class="mt">${esc(m.text||'')}</div>${mine||adminOn()?`<button class="link" data-cdel="${esc(m.id)}">Delete</button>`:''}</div>`}).join(''):'<div class="empty">No messages yet. Say hello to the crew.</div>';
+ el.scrollTop=el.scrollHeight;const newest=chatRows.length?chatRows[chatRows.length-1].ts:Date.now();chatMark(Math.max(chatSeen(),newest));const b=$('bdgc');if(b)b.hidden=true}
+async function chatSend(){const t=$('chatin').value.trim();if(!t){$('chate').textContent='Write a message first.';return}
+ $('chatsend').disabled=true;try{await db.collection('chat').doc(rid('m')).set({uid,name:me.name,text:t,ts:Date.now()});$('chatin').value=''}catch(e){$('chate').textContent='Could not send. Check your internet and try again.'}$('chatsend').disabled=false}
+async function chatClick(e){const b=e.target.closest('[data-cdel]');if(!b)return;if(!arm(b))return;b.disabled=true;try{await db.doc('chat/'+b.dataset.cdel).delete()}catch(x){b.disabled=false}}
 function supStart(){if(supUnsub||!window.__isSup)return;
  try{supUnsub=db.collection('shifts').orderBy('ts','desc').limit(300).onSnapshot(s=>{supRows=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
  try{supRepUnsub=db.collection('supreports').orderBy('ts','desc').limit(60).onSnapshot(s=>{supReps=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
  const rp=$('sup-rep');if(rp)rp.addEventListener('click',supRepClick);
  setInterval(()=>{if(view==='sup')supView()},60000);
  const f=$('sup-f');if(f)f.addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b){supF=b.dataset.sf;supView()}})}
-const supRepHTML=x=>`<div class="rep"><div class="meta"><span><b>${esc(x.name||'Someone')}</b> · ${esc(x.bname||'')}</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><p>${esc(x.text||'')}</p>${x.hasPhoto?`<button class="link" data-sph="${esc(x.id)}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${x.done?'ok':''}">${x.done?'Done':'New'}</span><button class="link" data-sdone="${esc(x.id)}" data-d="${x.done?1:0}">${x.done?'Reopen':'Mark done'}</button></div></div>`;
-async function supRepClick(e){const ph=e.target.closest('[data-sph]');if(ph){ph.disabled=true;try{const sn=await db.doc('supphotos/'+ph.dataset.sph).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Report photo';im.style.cssText='max-width:100%;border-radius:12px;margin-top:8px';ph.nextElementSibling.replaceChildren(im);ph.hidden=true}else{ph.disabled=false;ph.textContent='No photo found'}}catch(x){ph.disabled=false}return}
+const supRepHTML=x=>`<div class="rep"><div class="meta"><span><b>${esc(x.name||'Someone')}</b> · ${esc(x.bname||'')}</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><p>${esc(x.text||'')}</p>${x.hasPhoto?`<button class="link" data-sph="${esc(x.id)}|${x.nph||1}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${x.done?'ok':''}">${x.done?'Done':'New'}</span><button class="link" data-sdone="${esc(x.id)}" data-d="${x.done?1:0}">${x.done?'Reopen':'Mark done'}</button></div></div>`;
+async function supRepClick(e){const ph=e.target.closest('[data-sph]');if(ph){const[sid,sn]=ph.dataset.sph.split('|');ph.disabled=true;try{const ps=await getPics('supphotos',sid,+sn||1);if(ps.length){ps.forEach((d,k)=>{const im=document.createElement('img');im.src=d;im.alt='Report photo '+(k+1);ph.nextElementSibling.appendChild(im)});ph.hidden=true}else{ph.disabled=false;ph.textContent='No photo found'}}catch(x){ph.disabled=false}return}
  const dn=e.target.closest('[data-sdone]');if(dn){dn.disabled=true;try{await db.doc('supreports/'+dn.dataset.sdone).update(dn.dataset.d==='1'?{done:false}:{done:true,doneTs:Date.now()})}catch(x){dn.disabled=false}}}
 function supView(){const now=Date.now();$('sup-rep').innerHTML=supReps.length?supReps.map(supRepHTML).join(''):'<div class="empty">No reports yet.</div>';const _n=now,rows=supRows.filter(r=>supF==='all'||String(r.sh||'')===supF);
  const open=rows.filter(r=>!r.end),done=rows.filter(r=>r.end);
@@ -686,7 +725,7 @@ function supView(){const now=Date.now();$('sup-rep').innerHTML=supReps.length?su
  let last='';$('sup-list').innerHTML=done.length?done.slice(0,150).map(r=>{const d=dt(r.start),h=d!==last?`<div class="sub" style="margin-top:10px"><b>${esc(d)}</b></div>`:'';last=d;return h+`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> <span class="tag">${esc(r.sh||'')}</span></span><span>${tm(r.start)} to ${tm(r.end)}</span></div><div class="sub">${supDur(r.end-r.start)}</div></div>`}).join(''):'<div class="empty">No finished shifts yet.</div>'}
 const picOK=p=>!!p&&typeof p.pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.pic);
 const avHTML=(p,c)=>`<span class="av${c?' '+c:''}">${picOK(p)?'<img alt="" src="'+p.pic+'">':esc(String(p&&p.name||'?').trim().charAt(0).toUpperCase())}</span>`;
-function paRender(){const w=$('pavw');if(w)w.innerHTML=avHTML(me,'big');const r=$('prm');if(r)r.hidden=!picOK(me)}
+function paRender(){const w=$('pavw');if(w)w.innerHTML=avHTML(me,'big');const r=$('pprm');if(r)r.hidden=!picOK(me)}
 function cropAvatar(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('read'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('img'));im.onload=()=>{const s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2,c=document.createElement('canvas');c.width=c.height=240;c.getContext('2d').drawImage(im,sx,sy,s,s,0,0,240,240);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>40000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length<=40000?res(d):rej(new Error('big'))};im.src=r.result};r.readAsDataURL(file)})}
 async function setPic(f){if(!f)return;$('pe').textContent='';try{const d=await cropAvatar(f);await myRef.update({pic:d});paRender()}catch(e){$('pe').textContent='Could not use that photo. Try another one.'}}
 /* supervisor activity: one record per time the app is opened, kept fresh while it is on screen */
@@ -724,22 +763,23 @@ function ensureSubs(){Object.keys(people).slice(0,20).forEach(id=>{if(subsOn[id]
  subsOn[id]=peopleCol.doc(id).collection('log').orderBy('ts','desc').limit(60).onSnapshot(s=>{allLogs[id]=s.docs.map(d=>({id:d.id,uid:id,...d.data()}));if(view==='admin')adminView()},()=>{})})}
 
 /* ---- shell ---- */
-function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','sup','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
-function renderAll(){if(!me||!me.ok)return;$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();supTrackStart();$('who').hidden=false;$('who').innerHTML=avHTML(me)+'<span>'+esc(me.name)+'</span>';shiftBar();
- if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='sup')supView();if(view==='report')repList();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')paRender();if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
+function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','chat','sup','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
+function renderAll(){if(!me||!me.ok)return;chatStart();$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();supTrackStart();$('who').hidden=false;$('who').innerHTML=avHTML(me)+'<span>'+esc(me.name)+'</span>';shiftBar();
+ if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='sup')supView();if(view==='chat')chatView();if(view==='report')repList();chatBadge();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')paRender();if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
 function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
  $('who').onclick=()=>{$('pn').value=me.name;show('prof')};
  $('pc').onclick=()=>show('site');
+ $('chatsend').onclick=chatSend;$('chatlist').addEventListener('click',chatClick);$('chatin').oninput=()=>{$('chate').textContent=''};
  $('pcam').onclick=()=>$('pf1').click();$('pgal').onclick=()=>$('pf2').click();
  $('pf1').onchange=e=>{setPic(e.target.files[0]);e.target.value=''};$('pf2').onchange=e=>{setPic(e.target.files[0]);e.target.value=''};
- $('prm').onclick=async()=>{try{await myRef.update({pic:null})}catch(x){}paRender()};
+ $('pprm').onclick=async()=>{try{await myRef.update({pic:null})}catch(x){}paRender()};
  $('po').onclick=async()=>{if(me&&me.onShift){$('pe').textContent='End your shift before you sign out.';return}try{await myRef.update({ok:false})}catch(e){$('pe').textContent='Could not sign out. Try again.'}};
 
  $('ps').onclick=async()=>{const n=$('pn').value.trim();if(n.length<2){$('pe').textContent='Enter your name (at least 2 letters).';return}$('pe').textContent='';try{await myRef.update({name:n});show('site')}catch(e){$('pe').textContent='Could not save. Try again.'}};
  $('rb').innerHTML=NAMES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
  $('cam').onclick=()=>$('rf').click();$('gal').onclick=()=>$('rg').click();
- $('rf').onchange=e=>{gotPhoto(e.target.files[0]);e.target.value=''};$('rg').onchange=e=>{gotPhoto(e.target.files[0]);e.target.value=''};
- $('prm').onclick=()=>{photo=null;$('prev2').hidden=true};
+ $('rf').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await gotPhoto(f)};$('rg').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await gotPhoto(f)};
+ $('thumbs').onclick=e=>{const b=e.target.closest('[data-rmph]');if(b){photos.splice(+b.dataset.rmph,1);thumbsRender()}};
  $('rt').oninput=()=>{$('re').textContent=''};
  $('send').onclick=sendReport;
  $('prev').onclick=()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()-1);renderAll()};
@@ -751,7 +791,7 @@ function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=
  const inv=m=>{$('inve').textContent=m;setTimeout(()=>{$('inve').textContent=''},3500)};
  const cp=async(t,el)=>{try{await navigator.clipboard.writeText(t);inv('Copied.')}catch(e){let ok=false;try{el.focus();el.select();ok=document.execCommand('copy')}catch(x){}inv(ok?'Copied.':'Could not copy. Press and hold the text to copy it.')}};
  $('invc').onclick=()=>cp(APP_URL,$('invu'));$('invmc').onclick=()=>cp(invMsg(),$('invm'));
- document.addEventListener('click',async e=>{const b=e.target.closest('[data-ph]');if(b){const[u,id]=b.dataset.ph.split('|');b.disabled=true;try{const sn=await db.doc('people/'+u+'/photos/'+id).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Photo with report';b.nextElementSibling.appendChild(im);b.remove()}else{b.textContent='Photo not found'}}catch(x){b.disabled=false;b.textContent='Could not load. Tap to retry'}return}
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ph]');if(b){const[u,id,pn]=b.dataset.ph.split('|');b.disabled=true;try{const ps=await getPics('people/'+u+'/photos',id,+pn||1);if(ps.length){ps.forEach((d,k)=>{const im=document.createElement('img');im.src=d;im.alt='Photo '+(k+1)+' with report';b.nextElementSibling.appendChild(im)});b.remove()}else{b.textContent='Photo not found'}}catch(x){b.disabled=false;b.textContent='Could not load. Tap to retry'}return}
   const f=e.target.closest('[data-fix]');if(f){const[u,id]=f.dataset.fix.split('|');f.disabled=true;try{await peopleCol.doc(u).collection('log').doc(id).update(f.dataset.d==='1'?{done:false}:{done:true,doneBy:me.name,doneTs:Date.now()})}catch(x){f.disabled=false;alert_('Could not update the report.')}return}
   const rl=e.target.closest('[data-rel]');if(rl){const[u,n]=rl.dataset.rel.split('|');rl.disabled=true;try{await db.collection('claims').doc(n).delete();await peopleCol.doc(u).update({ok:false})}catch(x){rl.disabled=false;alert_('Could not release the name.')}return}
   const dl=e.target.closest('[data-del]');if(dl){if(!arm(dl))return;const[u,id,t,to]=dl.dataset.del.split('|');dl.disabled=true;try{await delItem(u,id,t,to);adminView()}catch(x){dl.disabled=false;alert_('Could not delete.')}return}
@@ -761,7 +801,7 @@ function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=
   const lk=e.target.closest('[data-lock],[data-unlock]');if(lk){if(!lk.dataset.armed){lk.dataset.armed='1';lk.dataset.t=lk.textContent;lk.textContent='Tap again to confirm';setTimeout(()=>{if(lk.isConnected){delete lk.dataset.armed;lk.textContent=lk.dataset.t}},4000);return}
    lk.disabled=true;try{await db.collection('meta').doc('auth').set(lk.dataset.lock?{mode:'locked',owner:uid,ownerName:me.name,grants:[],ts:Date.now()}:{mode:'open',ts:Date.now()})}catch(x){lk.disabled=false;alert_('Could not change the lock.')}return}
   const gb=e.target.closest('[data-grant]');if(gb){const id=gb.dataset.grant,cur=((auth&&auth.grants)||[]).filter(x=>x!==id);if(gb.dataset.on!=='1')cur.push(id);gb.disabled=true;try{await db.collection('meta').doc('auth').update({grants:cur})}catch(x){gb.disabled=false;alert_('Could not change access.')}return}
-  const ip=e.target.closest('[data-iph]');if(ip){const id=ip.dataset.iph;ip.disabled=true;try{const sn=await db.doc('inbox/'+uid+'/photos/'+id).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Photo with report';ip.nextElementSibling.appendChild(im);ip.remove()}else{ip.textContent='Photo not found'}}catch(x){ip.disabled=false;ip.textContent='Could not load. Tap to retry'}return}
+  const ip=e.target.closest('[data-iph]');if(ip){const[id,pn]=ip.dataset.iph.split('|');ip.disabled=true;try{const ps=await getPics('inbox/'+uid+'/photos',id,+pn||1);if(ps.length){ps.forEach((d,k)=>{const im=document.createElement('img');im.src=d;im.alt='Photo '+(k+1)+' with report';ip.nextElementSibling.appendChild(im)});ip.remove()}else{ip.textContent='Photo not found'}}catch(x){ip.disabled=false;ip.textContent='Could not load. Tap to retry'}return}
   const idn=e.target.closest('[data-idone]');if(idn){idn.disabled=true;try{await db.doc('inbox/'+uid+'/items/'+idn.dataset.idone).update(idn.dataset.d==='1'?{done:false}:{done:true,doneTs:Date.now()})}catch(x){idn.disabled=false;alert_('Could not update.')}return}
   const p=e.target.closest('[data-af]');if(p){af=p.dataset.af;adminView();return}const t=e.target.closest('[data-at]');if(t){at=t.dataset.at;adminView()}});
  setInterval(()=>{document.querySelectorAll('[data-since]').forEach(e=>{e.textContent=hms(Date.now()-(+e.dataset.since))})},1000)}
