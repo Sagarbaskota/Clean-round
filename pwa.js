@@ -43,6 +43,7 @@ async function route(u){cur=u;if(!u){show('login');return}
  if(!u.emailVerified){show('verify');return}
  if(!isAdmin(u)){let m=null;try{m=await fdb.doc('members/'+u.uid).get()}catch(x){show('code');return}if(!m.exists){show('code');return}}
  window.__authEmail=u.email||'';
+ window.__isSup=false;if(!isAdmin(u)){try{const sd=await Promise.race([fdb.doc('supervisors/'+String(u.email||'').toLowerCase()).get(),new Promise((_,j)=>setTimeout(()=>j(0),3500))]);window.__isSup=!!sd.exists}catch(x){}}
  const pOK=await Promise.race([window.__persistP||Promise.resolve(false),new Promise(r=>setTimeout(()=>r(false),3500))]);
  if(!pOK)document.addEventListener('DOMContentLoaded',()=>{});(()=>{if(pOK)return;const n=document.createElement('div');n.id='nopersist';n.style.cssText='position:fixed;left:12px;right:12px;top:12px;z-index:60;background:#9A5B00;color:#fff;border-radius:14px;padding:10px 14px;font:500 14px/1.35 system-ui,sans-serif';n.innerHTML='Offline saving is not available in this browser. Keep your internet on when you tick or send. <button style="margin-left:8px;border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:2px 10px" id="npx">OK</button>';document.body.appendChild(n);n.querySelector('#npx').onclick=()=>n.remove()})();
  ov.hidden=true;done=true;resolveUser({u,admin:isAdmin(u)})}

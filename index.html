@@ -255,7 +255,7 @@ header .sub{color:rgba(255,255,255,.88)}
   <div class="card">
    <h2>Report a problem</h2>
    <label class="f" for="rb">Building</label><select id="rb"></select>
-   <label class="f" for="rto">Send to</label><select id="rto"><option value="">Supervisor only</option></select><div class="note">Pick a person to send this report straight to them. They will see it under "For you".</div>
+   <label class="f" for="rto">Send to</label><select id="rto"><option value="">Supervisor</option></select><div class="note">The supervisor and admin see every report. To send it to one person instead, pick their name. They will see it under "For you".</div>
    <label class="f" for="rt">What happened?</label><textarea id="rt" placeholder="For example: door lock broken, bin overflowing, spill in lunchroom"></textarea>
    <div class="ctl"><button class="btn" id="cam">Take photo</button><button class="btn" id="gal">Choose photo</button></div>
    <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rg" accept="image/*" hidden>
@@ -278,10 +278,16 @@ header .sub{color:rgba(255,255,255,.88)}
    <ol class="steps"><li><span>Set the <b>crew code</b> in the card above.</span></li><li><span>Send the link and code (message below) to your cleaners.</span></li><li><span>They create an account, confirm their email, type the code, then tap their name. No need to add anyone.</span></li></ol>
    <textarea id="invm" readonly aria-label="Message for the crew"></textarea>
    <div class="ctl"><button class="btn" id="invmc">Copy message</button></div><div class="note" id="inve" role="status"></div></div>
+  <div class="card" id="supc"><h2>Supervisors</h2><div class="sub">A supervisor can see when day and evening cleaners start and end their shifts. They cannot see reports, photos or this Admin page. Use the email they signed up with.</div><div class="linkbox"><input type="email" id="supe" placeholder="supervisor@email.com" autocapitalize="none" autocomplete="off" aria-label="Supervisor email"><button class="btn pri" id="supa">Add</button></div><div class="err" id="supm" role="status"></div><div id="supl"></div></div>
   <div class="card" id="rost"><h2>Crew and buildings</h2><div id="adm-roster"></div></div>
   <div class="card"><h2>Signed-in accounts</h2><div id="adm-crew"></div></div>
   <div class="card"><h2>On shift now</h2><div id="adm-on"></div></div>
   <div class="card"><h2>Work and reports</h2><div class="chips" id="adm-p" role="group" aria-label="Filter by person"></div><div class="chips" id="adm-t" role="group" aria-label="Filter by type" style="margin-top:8px"></div><div id="adm-feed"></div></div>
+ </section>
+ <section id="v-sup" hidden>
+  <div class="card"><h2>On shift now</h2><div id="sup-on"></div></div>
+  <div class="card"><h2>Reports</h2><div id="sup-rep"></div></div>
+  <div class="card"><h2>Shifts</h2><div class="chips" id="sup-f" role="group" aria-label="Filter by shift"></div><div id="sup-list"></div></div>
  </section>
  <section id="v-prof" hidden>
   <div class="card"><h2>My profile</h2>
@@ -296,6 +302,7 @@ header .sub{color:rgba(255,255,255,.88)}
   <button role="tab" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></svg>Checklist</button>
   <button role="tab" data-t="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>Reports<i class="badge" id="bdg" hidden></i></button>
   <button role="tab" data-t="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
+  <button role="tab" data-t="sup" id="suptab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Supervisor</button>
   <button role="tab" data-t="admin" id="admtab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Admin</button>
  </div></nav>
 </div>
@@ -542,11 +549,11 @@ function detail(){const el=$('detail');
 const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const logCol=()=>myRef.collection('log');
 const myShifts=()=>log.filter(x=>x.type==='shift');
-function shiftBar(){const el=$('shift');el.classList.toggle('onshift',!!(me&&me.onShift));
+function shiftBar(){const el=$('shift');el.hidden=!!(me&&me.sh==='Supervisor'&&!me.onShift);el.classList.toggle('onshift',!!(me&&me.onShift));
  if(me&&me.onShift){el.innerHTML=`<div class="on"><i class="live"></i><div><b>On shift</b><div class="sub">since ${tm(me.shiftStart)}</div></div><span class="clock" data-since="${me.shiftStart}">${hms(Date.now()-me.shiftStart)}</span></div><button class="btn ${endArm?'stop':''}" id="sb" ${canW?'':'disabled'}>${endArm?'Tap again to end shift':'End shift'}</button>`;
   $('sb').onclick=()=>{if(!endArm){endArm=true;shiftBar();setTimeout(()=>{if(endArm){endArm=false;shiftBar()}},4000);return}endArm=false;endShift()}}
  else{el.innerHTML=`<div><b>Not on shift</b><div class="sub">Start your shift when you begin work.</div></div><button class="btn pri" id="sb" ${canW?'':'disabled'}>Start shift</button>`;$('sb').onclick=startShift}}
-const shiftDoc=(id,start,end)=>logCol().doc(id).set({type:'shift',uid,name:me.name,ts:start,start,end,bld:me.bld==null?null:me.bld});
+const shiftDoc=(id,start,end)=>{try{db.collection('shifts').doc(id).set({uid,name:me.name,sh:me.sh||'',ts:start,start,end}).catch(()=>{})}catch(e){}return logCol().doc(id).set({type:'shift',uid,name:me.name,ts:start,start,end,bld:me.bld==null?null:me.bld})};
 async function startShift(){const start=Date.now(),id=rid('s');$('sb').disabled=true;
  try{await shiftDoc(id,start,null);await myRef.update({onShift:true,shiftStart:start,shiftId:id})}catch(e){shiftBar();toast('Could not start the shift. Try again.')}}
 async function finishShift(end){await shiftDoc(me.shiftId,me.shiftStart,end);await myRef.update({onShift:false,shiftStart:null,shiftId:null})}
@@ -576,7 +583,7 @@ function fillTo(){const el=$('rto');if(!el||!me)return;const cur=el.value;
  const named=dir.filter(d=>d.uid&&d.uid!==uid).map(d=>({uid:d.uid,name:d.name||d.key})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
  const have=new Set(named.map(x=>String(x.name).toLowerCase())),mineR=rosterName(me.name);
  const unsigned=Object.keys(ROSTER).filter(r=>!have.has(r.toLowerCase())&&r!==mineR);
- el.innerHTML='<option value="">Supervisor only</option>'+named.map(p=>`<option value="${esc(p.uid)}|${esc(p.name)}">${esc(p.name)}</option>`).join('')+unsigned.map(n=>`<option disabled>${esc(n)} (not signed in yet)</option>`).join('');
+ el.innerHTML='<option value="">Supervisor</option>'+named.map(p=>`<option value="${esc(p.uid)}|${esc(p.name)}">${esc(p.name)}</option>`).join('')+unsigned.map(n=>`<option disabled>${esc(n)} (not signed in yet)</option>`).join('');
  if([...el.options].some(o=>o.value===cur))el.value=cur}
 function repList(){const rs=log.filter(x=>x.type==='report').slice(0,30);$('replist').innerHTML=rs.length?rs.map(reportHTML).join(''):'<div class="empty">You have not sent any reports yet.</div>';
  $('inboxc').hidden=!inboxItems.length;$('inbox').innerHTML=inboxItems.map(inboxHTML).join('');fillTo()}
@@ -588,6 +595,7 @@ async function sendReport(){const text=$('rt').value.trim();const b=+$('rb').val
  $('send').disabled=true;$('re').textContent='';const id=rid('r'),tv=$('rto').value,k=tv.indexOf('|'),tu=k>0?tv.slice(0,k):null,tn=k>0?tv.slice(k+1):null,ts=Date.now();
  try{if(photo)await myRef.collection('photos').doc(id).set({d:photo});
   await logCol().doc(id).set({type:'report',uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false,to:tu?{uid:tu,name:tn}:null});
+  if(!tu){try{if(photo)db.collection('supphotos').doc(id).set({uid,d:photo}).catch(()=>{});db.collection('supreports').doc(id).set({uid,name:me.name,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false}).catch(()=>{})}catch(e){}}
   if(tu){if(photo)await db.collection('inbox/'+tu+'/photos').doc(id).set({d:photo});await db.collection('inbox/'+tu+'/items').doc(id).set({from:me.name,fromUid:uid,bld:b,bname:NAMES[b],text,hasPhoto:!!photo,ts,done:false})}
   $('rt').value='';photo=null;$('prev2').hidden=true;$('pimg').removeAttribute('src');$('re').style.color='var(--ok)';$('re').textContent=tu?'Report sent to '+tn+'.':'Report sent.';setTimeout(()=>{$('re').textContent='';$('re').style.color=''},3000)}
  catch(e){$('re').textContent='Could not send the report. Check your connection and try again.'}
@@ -609,7 +617,7 @@ function accessHTML(){const locked=auth&&auth.mode==='locked',own=locked&&auth.o
 function arm(b){if(b.dataset.armed)return true;b.dataset.armed='1';b.dataset.t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=b.dataset.t}},4000);return false}
 let shown=[];
 async function delItem(u,id,type,tou){await peopleCol.doc(u).collection('log').doc(id).delete();
- if(type==='report'){try{await peopleCol.doc(u).collection('photos').doc(id).delete()}catch(e){}
+ if(type==='report'){try{await peopleCol.doc(u).collection('photos').doc(id).delete()}catch(e){}try{await db.doc('supreports/'+id).delete()}catch(e){}try{await db.doc('supphotos/'+id).delete()}catch(e){}
   if(tou){try{await db.doc('inbox/'+tou+'/items/'+id).delete()}catch(e){}try{await db.doc('inbox/'+tou+'/photos/'+id).delete()}catch(e){}}}
  if(allLogs[u])allLogs[u]=allLogs[u].filter(x=>x.id!==id)}
 async function removePerson(u){const p=people[u]||{};const lg=peopleCol.doc(u).collection('log');
@@ -620,6 +628,7 @@ async function removePerson(u){const p=people[u]||{};const lg=peopleCol.doc(u).c
  delete allLogs[u];try{await db.doc('members/'+u).delete()}catch(e){}await peopleCol.doc(u).delete()}
 async function endShiftFor(u){const p=people[u]||{},now=Date.now();
  if(p.shiftId)await peopleCol.doc(u).collection('log').doc(p.shiftId).set({type:'shift',uid:u,name:p.name,ts:p.shiftStart,start:p.shiftStart,end:now,bld:p.bld==null?null:p.bld});
+ if(p.shiftId){try{db.collection('shifts').doc(p.shiftId).set({uid:u,name:p.name,sh:p.sh||'',ts:p.shiftStart,start:p.shiftStart,end:now}).catch(()=>{})}catch(e){}}
  await peopleCol.doc(u).update({onShift:false,shiftStart:null,shiftId:null})}
 /* ---- roster admin ---- */
 let rEdit=null;
@@ -652,7 +661,34 @@ function rosterClick(e){const el=e.target.closest('button');if(!el)return;const 
   const id=rEdit.isNew?slugOf(nm):rEdit.id,bld=rEdit.sh==='Supervisor'?[]:[...rEdit.bld].sort((a,b)=>a-b);
   el.disabled=true;ensureSeed().then(()=>db.collection('roster').doc(id).set({name:nm,sh:rEdit.sh,bld,until:rEdit.until||null,email:String(rEdit.email||'').trim().toLowerCase(),ts:Date.now()})).then(()=>{rEdit=null;renderRoster()}).catch(()=>{el.disabled=false;err('Could not save. Check your connection.')})}}
 function rosterInput(e){if(!rEdit)return;if(e.target.id==='re-name')rEdit.name=e.target.value;if(e.target.id==='re-until')rEdit.until=e.target.value;if(e.target.id==='re-email')rEdit.email=e.target.value}
-function adminView(){if(!adminOn())return;{const rr=$('adm-roster');if(rr&&!rr.__w){rr.__w=1;rr.addEventListener('click',rosterClick);rr.addEventListener('input',rosterInput)}if(!rEdit)renderRoster()}$('acc').innerHTML=accessHTML();const ppl=Object.entries(people).map(([id,p])=>({id,...p})).sort((a,b)=>(b.onShift?1:0)-(a.onShift?1:0)||String(a.name).localeCompare(String(b.name)));
+
+/* ---- supervisor: shifts only ---- */
+let supReps=[],supRepUnsub=null,supRows=[],supUnsub=null,supF='all',supAdm=null,supList=[];
+const supDur=ms=>{const m=Math.max(0,Math.round(ms/60000));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+function supStart(){if(supUnsub||!window.__isSup)return;
+ try{supUnsub=db.collection('shifts').orderBy('ts','desc').limit(300).onSnapshot(s=>{supRows=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
+ try{supRepUnsub=db.collection('supreports').orderBy('ts','desc').limit(60).onSnapshot(s=>{supReps=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
+ const rp=$('sup-rep');if(rp)rp.addEventListener('click',supRepClick);
+ setInterval(()=>{if(view==='sup')supView()},60000);
+ const f=$('sup-f');if(f)f.addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(b){supF=b.dataset.sf;supView()}})}
+const supRepHTML=x=>`<div class="rep"><div class="meta"><span><b>${esc(x.name||'Someone')}</b> · ${esc(x.bname||'')}</span><span>${dt(x.ts)} ${tm(x.ts)}</span></div><p>${esc(x.text||'')}</p>${x.hasPhoto?`<button class="link" data-sph="${esc(x.id)}">Show photo</button><div class="phbox"></div>`:''}<div class="ctl"><span class="tag ${x.done?'ok':''}">${x.done?'Done':'New'}</span><button class="link" data-sdone="${esc(x.id)}" data-d="${x.done?1:0}">${x.done?'Reopen':'Mark done'}</button></div></div>`;
+async function supRepClick(e){const ph=e.target.closest('[data-sph]');if(ph){ph.disabled=true;try{const sn=await db.doc('supphotos/'+ph.dataset.sph).get();const d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Report photo';im.style.cssText='max-width:100%;border-radius:12px;margin-top:8px';ph.nextElementSibling.replaceChildren(im);ph.hidden=true}else{ph.disabled=false;ph.textContent='No photo found'}}catch(x){ph.disabled=false}return}
+ const dn=e.target.closest('[data-sdone]');if(dn){dn.disabled=true;try{await db.doc('supreports/'+dn.dataset.sdone).update(dn.dataset.d==='1'?{done:false}:{done:true,doneTs:Date.now()})}catch(x){dn.disabled=false}}}
+function supView(){const now=Date.now();$('sup-rep').innerHTML=supReps.length?supReps.map(supRepHTML).join(''):'<div class="empty">No reports yet.</div>';const _n=now,rows=supRows.filter(r=>supF==='all'||String(r.sh||'')===supF);
+ const open=rows.filter(r=>!r.end),done=rows.filter(r=>r.end);
+ $('sup-on').innerHTML=open.length?open.map(r=>`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> <span class="tag">${esc(r.sh||'')}</span></span><span>since ${tm(r.start)}</span></div><div class="sub">${now-r.start>16*3600000?'Not ended yet ('+dt(r.start)+')':'On shift for '+supDur(now-r.start)}</div></div>`).join(''):'<div class="empty">Nobody is on shift right now.</div>';
+ const shs=['all','Day','Evening','Cover'];
+ $('sup-f').innerHTML=shs.map(x=>`<button class="chip${supF===x?' sel':''}" data-sf="${x}" aria-pressed="${supF===x}">${x==='all'?'All':x}</button>`).join('');
+ let last='';$('sup-list').innerHTML=done.length?done.slice(0,150).map(r=>{const d=dt(r.start),h=d!==last?`<div class="sub" style="margin-top:10px"><b>${esc(d)}</b></div>`:'';last=d;return h+`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> <span class="tag">${esc(r.sh||'')}</span></span><span>${tm(r.start)} to ${tm(r.end)}</span></div><div class="sub">${supDur(r.end-r.start)}</div></div>`}).join(''):'<div class="empty">No finished shifts yet.</div>'}
+function supAdminInit(){if(supAdm)return;
+ try{supAdm=db.collection('supervisors').onSnapshot(s=>{supList=s.docs.map(d=>({id:d.id,...d.data()}));supRender()},()=>{})}catch(e){return}
+ const a=$('supa');if(a)a.onclick=supAdd;const l=$('supl');if(l)l.addEventListener('click',supDel)}
+function supRender(){const l=$('supl');if(!l)return;l.innerHTML=supList.length?supList.map(x=>`<div class="rep"><div class="meta"><span><b>${esc(x.email||x.id)}</b></span><button class="link" data-sdel="${esc(x.id)}">Remove</button></div></div>`).join(''):'<div class="empty">No supervisors added yet.</div>'}
+async function supAdd(){const m=$('supm'),e=String($('supe').value||'').trim().toLowerCase();m.style.color='';
+ if(!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(e)){m.textContent='Type a full email address.';return}
+ try{await db.doc('supervisors/'+e).set({email:e,ts:Date.now(),by:me.name});$('supe').value='';m.style.color='var(--ok)';m.textContent='Added. They see the Shifts tab next time they open the app.'}catch(x){m.textContent='Could not add. Check your internet and try again.'}}
+async function supDel(ev){const b=ev.target.closest('[data-sdel]');if(!b)return;b.disabled=true;try{await db.doc('supervisors/'+b.dataset.sdel).delete()}catch(x){b.disabled=false}}
+function adminView(){if(!adminOn())return;supAdminInit();{const rr=$('adm-roster');if(rr&&!rr.__w){rr.__w=1;rr.addEventListener('click',rosterClick);rr.addEventListener('input',rosterInput)}if(!rEdit)renderRoster()}$('acc').innerHTML=accessHTML();const ppl=Object.entries(people).map(([id,p])=>({id,...p})).sort((a,b)=>(b.onShift?1:0)-(a.onShift?1:0)||String(a.name).localeCompare(String(b.name)));
  const on=ppl.filter(p=>p.onShift);
  $('adm-crew').innerHTML=ppl.length?ppl.map(p=>`<div class="row"><div><b>${esc(p.name)}</b> ${shiftLabel(p)?`<span class="tag ok">${esc(shiftLabel(p))}</span>`:''}<button class="link" data-rel="${esc(p.id)}|${esc(claimKey(p.name))}">Release name</button> <button class="link bad" data-rm="${esc(p.id)}">Remove and delete data</button><div class="sub">${esc(p.email||'No email')} · ${esc(bldsOf(p))}</div></div></div>`).join(''):'<div class="empty">Nobody has signed in yet.</div>';
  $('adm-on').innerHTML=(on.length?on.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><div class="sub">${esc(bldsOf(p))} · since ${tm(p.shiftStart)}</div></div><span class="t" data-since="${p.shiftStart}">${hms(Date.now()-p.shiftStart)}</span><button class="link bad" data-endsh="${esc(p.id)}">End shift</button></div>`).join(''):'<div class="empty">Nobody is on shift right now.</div>')+(ppl.length>on.length?`<div class="note">Not on shift: ${ppl.filter(p=>!p.onShift).map(p=>esc(p.name)).join(', ')}</div>`:'');
@@ -667,9 +703,9 @@ function ensureSubs(){Object.keys(people).slice(0,20).forEach(id=>{if(subsOn[id]
  subsOn[id]=peopleCol.doc(id).collection('log').orderBy('ts','desc').limit(60).onSnapshot(s=>{allLogs[id]=s.docs.map(d=>({id:d.id,uid:id,...d.data()}));if(view==='admin')adminView()},()=>{})})}
 
 /* ---- shell ---- */
-function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
-function renderAll(){if(!me||!me.ok)return;$('admtab').hidden=!adminOn();if(view==='admin'&&!adminOn())view='site';$('who').hidden=false;$('who').innerHTML='<span class="av">'+esc(me.name.trim().charAt(0).toUpperCase())+'</span><span>'+esc(me.name)+'</span>';shiftBar();
- if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='report')repList();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
+function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','sup','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
+function renderAll(){if(!me||!me.ok)return;$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();$('who').hidden=false;$('who').innerHTML='<span class="av">'+esc(me.name.trim().charAt(0).toUpperCase())+'</span><span>'+esc(me.name)+'</span>';shiftBar();
+ if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='sup')supView();if(view==='report')repList();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
 function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
  $('who').onclick=()=>{$('pn').value=me.name;show('prof')};
  $('pc').onclick=()=>show('site');
