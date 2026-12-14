@@ -279,6 +279,7 @@ header .sub{color:rgba(255,255,255,.88)}
    <textarea id="invm" readonly aria-label="Message for the crew"></textarea>
    <div class="ctl"><button class="btn" id="invmc">Copy message</button></div><div class="note" id="inve" role="status"></div></div>
   <div class="card" id="supc"><h2>Supervisors</h2><div class="sub">A supervisor can see when day and evening cleaners start and end their shifts. They cannot see reports, photos or this Admin page. Use the email they signed up with.</div><div class="linkbox"><input type="email" id="supe" placeholder="supervisor@email.com" autocapitalize="none" autocomplete="off" aria-label="Supervisor email"><button class="btn pri" id="supa">Add</button></div><div class="err" id="supm" role="status"></div><div id="supl"></div></div>
+  <div class="card" id="supact"><h2>Supervisor activity</h2><div class="sub">How often each supervisor opens the app. Only you can see this. Time counts while the app is open on screen.</div><div id="supact-l"></div></div>
   <div class="card" id="rost"><h2>Crew and buildings</h2><div id="adm-roster"></div></div>
   <div class="card"><h2>Signed-in accounts</h2><div id="adm-crew"></div></div>
   <div class="card"><h2>On shift now</h2><div id="adm-on"></div></div>
@@ -291,6 +292,9 @@ header .sub{color:rgba(255,255,255,.88)}
  </section>
  <section id="v-prof" hidden>
   <div class="card"><h2>My profile</h2>
+   <style>.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.big{width:76px;height:76px;font-size:30px}.avrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}.avrow .ctl{margin:0;flex-wrap:wrap}.row>.av{margin-right:10px}</style>
+   <div class="avrow"><span id="pavw"></span><div class="ctl"><button class="btn" id="pcam" type="button">Take photo</button><button class="btn" id="pgal" type="button">Choose photo</button><button class="btn" id="prm" type="button" hidden>Remove</button></div></div>
+   <input type="file" id="pf1" accept="image/*" capture="user" hidden><input type="file" id="pf2" accept="image/*" hidden>
    <label class="f" for="pn">Name</label><input type="text" id="pn" maxlength="40">
    <div class="err" id="pe" role="alert"></div>
    <div class="ctl"><button class="btn pri" id="ps">Save name</button><button class="btn" id="pc">Close</button><button class="btn" id="po">Switch name</button><button class="btn" id="px">Log out of account</button></div>
@@ -663,7 +667,7 @@ function rosterClick(e){const el=e.target.closest('button');if(!el)return;const 
 function rosterInput(e){if(!rEdit)return;if(e.target.id==='re-name')rEdit.name=e.target.value;if(e.target.id==='re-until')rEdit.until=e.target.value;if(e.target.id==='re-email')rEdit.email=e.target.value}
 
 /* ---- supervisor: shifts only ---- */
-let supReps=[],supRepUnsub=null,supRows=[],supUnsub=null,supF='all',supAdm=null,supList=[];
+let actRows=[],stk={id:null,start:0,last:0,hid:0},supReps=[],supRepUnsub=null,supRows=[],supUnsub=null,supF='all',supAdm=null,supList=[];
 const supDur=ms=>{const m=Math.max(0,Math.round(ms/60000));return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
 function supStart(){if(supUnsub||!window.__isSup)return;
  try{supUnsub=db.collection('shifts').orderBy('ts','desc').limit(300).onSnapshot(s=>{supRows=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
@@ -680,8 +684,25 @@ function supView(){const now=Date.now();$('sup-rep').innerHTML=supReps.length?su
  const shs=['all','Day','Evening','Cover'];
  $('sup-f').innerHTML=shs.map(x=>`<button class="chip${supF===x?' sel':''}" data-sf="${x}" aria-pressed="${supF===x}">${x==='all'?'All':x}</button>`).join('');
  let last='';$('sup-list').innerHTML=done.length?done.slice(0,150).map(r=>{const d=dt(r.start),h=d!==last?`<div class="sub" style="margin-top:10px"><b>${esc(d)}</b></div>`:'';last=d;return h+`<div class="rep"><div class="meta"><span><b>${esc(r.name||'Someone')}</b> <span class="tag">${esc(r.sh||'')}</span></span><span>${tm(r.start)} to ${tm(r.end)}</span></div><div class="sub">${supDur(r.end-r.start)}</div></div>`}).join(''):'<div class="empty">No finished shifts yet.</div>'}
+const picOK=p=>!!p&&typeof p.pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p.pic);
+const avHTML=(p,c)=>`<span class="av${c?' '+c:''}">${picOK(p)?'<img alt="" src="'+p.pic+'">':esc(String(p&&p.name||'?').trim().charAt(0).toUpperCase())}</span>`;
+function paRender(){const w=$('pavw');if(w)w.innerHTML=avHTML(me,'big');const r=$('prm');if(r)r.hidden=!picOK(me)}
+function cropAvatar(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('read'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('img'));im.onload=()=>{const s=Math.min(im.width,im.height),sx=(im.width-s)/2,sy=(im.height-s)/2,c=document.createElement('canvas');c.width=c.height=240;c.getContext('2d').drawImage(im,sx,sy,s,s,0,0,240,240);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>40000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}d.length<=40000?res(d):rej(new Error('big'))};im.src=r.result};r.readAsDataURL(file)})}
+async function setPic(f){if(!f)return;$('pe').textContent='';try{const d=await cropAvatar(f);await myRef.update({pic:d});paRender()}catch(e){$('pe').textContent='Could not use that photo. Try another one.'}}
+/* supervisor activity: one record per time the app is opened, kept fresh while it is on screen */
+function stkWrite(){try{db.collection('supsessions').doc(stk.id).set({email:String(window.__authEmail||'').toLowerCase(),name:me.name,uid,start:stk.start,last:stk.last}).catch(()=>{})}catch(e){}}
+function stkNew(){const n=Date.now();stk.id=rid('v');stk.start=n;stk.last=n;stkWrite()}
+function stkBeat(){if(!stk.id||document.hidden)return;stk.last=Date.now();stkWrite()}
+function supTrackStart(){if(stk.id||!window.__isSup||adminOn()||!me||!uid)return;stkNew();setInterval(stkBeat,60000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(stk.id){stk.last=Date.now();stkWrite();stk.hid=Date.now()}}else{if(stk.hid&&Date.now()-stk.hid>600000)stkNew();else stkBeat();stk.hid=0}})}
+const actMin=r=>{const m=Math.round(Math.max(0,(r.last||r.start)-r.start)/60000);return m<1?'under 1 min':m<60?m+' min':Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+function actRender(){const el=$('supact-l');if(!el)return;const by={};supList.forEach(s=>{by[s.id]={email:s.id,name:'',rows:[]}});actRows.forEach(r=>{const k=String(r.email||'');(by[k]=by[k]||{email:k,name:'',rows:[]}).rows.push(r);if(r.name)by[k].name=r.name});
+ const ks=Object.keys(by);if(!ks.length){el.innerHTML='<div class="empty">No supervisors added yet.</div>';return}
+ const td=dt(Date.now());el.innerHTML=ks.map(k=>{const v=by[k],rs=v.rows;if(!rs.length)return `<div class="rep"><div class="meta"><span><b>${esc(v.name||k)}</b></span></div><div class="sub">${esc(k)} · has not opened the app yet</div></div>`;
+  const last=rs.reduce((a,r)=>Math.max(a,r.last||r.start),0),today=rs.filter(r=>dt(r.start)===td),tmin=Math.round(today.reduce((a,r)=>a+Math.max(0,(r.last||r.start)-r.start),0)/60000);
+  return `<div class="rep"><div class="meta"><span><b>${esc(v.name||k)}</b></span><span>last seen ${dt(last)} ${tm(last)}</span></div><div class="sub">${esc(k)}</div><div class="sub">Today: opened ${today.length} ${today.length===1?'time':'times'}, ${tmin} min on screen.${rs.length>=300?' Showing the latest 300 opens.':''}</div>`+rs.slice(0,6).map(r=>`<div class="sub">${dt(r.start)} ${tm(r.start)} to ${tm(r.last||r.start)} (${actMin(r)})</div>`).join('')+`</div>`}).join('')}
 function supAdminInit(){if(supAdm)return;
- try{supAdm=db.collection('supervisors').onSnapshot(s=>{supList=s.docs.map(d=>({id:d.id,...d.data()}));supRender()},()=>{})}catch(e){return}
+ try{supAdm=db.collection('supervisors').onSnapshot(s=>{supList=s.docs.map(d=>({id:d.id,...d.data()}));supRender();actRender()},()=>{});db.collection('supsessions').orderBy('start','desc').limit(300).onSnapshot(s=>{actRows=s.docs.map(d=>({id:d.id,...d.data()}));actRender()},()=>{})}catch(e){return}
  const a=$('supa');if(a)a.onclick=supAdd;const l=$('supl');if(l)l.addEventListener('click',supDel)}
 function supRender(){const l=$('supl');if(!l)return;l.innerHTML=supList.length?supList.map(x=>`<div class="rep"><div class="meta"><span><b>${esc(x.email||x.id)}</b></span><button class="link" data-sdel="${esc(x.id)}">Remove</button></div></div>`).join(''):'<div class="empty">No supervisors added yet.</div>'}
 async function supAdd(){const m=$('supm'),e=String($('supe').value||'').trim().toLowerCase();m.style.color='';
@@ -690,8 +711,8 @@ async function supAdd(){const m=$('supm'),e=String($('supe').value||'').trim().t
 async function supDel(ev){const b=ev.target.closest('[data-sdel]');if(!b)return;b.disabled=true;try{await db.doc('supervisors/'+b.dataset.sdel).delete()}catch(x){b.disabled=false}}
 function adminView(){if(!adminOn())return;supAdminInit();{const rr=$('adm-roster');if(rr&&!rr.__w){rr.__w=1;rr.addEventListener('click',rosterClick);rr.addEventListener('input',rosterInput)}if(!rEdit)renderRoster()}$('acc').innerHTML=accessHTML();const ppl=Object.entries(people).map(([id,p])=>({id,...p})).sort((a,b)=>(b.onShift?1:0)-(a.onShift?1:0)||String(a.name).localeCompare(String(b.name)));
  const on=ppl.filter(p=>p.onShift);
- $('adm-crew').innerHTML=ppl.length?ppl.map(p=>`<div class="row"><div><b>${esc(p.name)}</b> ${shiftLabel(p)?`<span class="tag ok">${esc(shiftLabel(p))}</span>`:''}<button class="link" data-rel="${esc(p.id)}|${esc(claimKey(p.name))}">Release name</button> <button class="link bad" data-rm="${esc(p.id)}">Remove and delete data</button><div class="sub">${esc(p.email||'No email')} · ${esc(bldsOf(p))}</div></div></div>`).join(''):'<div class="empty">Nobody has signed in yet.</div>';
- $('adm-on').innerHTML=(on.length?on.map(p=>`<div class="row"><div><b>${esc(p.name)}</b><div class="sub">${esc(bldsOf(p))} · since ${tm(p.shiftStart)}</div></div><span class="t" data-since="${p.shiftStart}">${hms(Date.now()-p.shiftStart)}</span><button class="link bad" data-endsh="${esc(p.id)}">End shift</button></div>`).join(''):'<div class="empty">Nobody is on shift right now.</div>')+(ppl.length>on.length?`<div class="note">Not on shift: ${ppl.filter(p=>!p.onShift).map(p=>esc(p.name)).join(', ')}</div>`:'');
+ $('adm-crew').innerHTML=ppl.length?ppl.map(p=>`<div class="row">${avHTML(p)}<div><b>${esc(p.name)}</b> ${shiftLabel(p)?`<span class="tag ok">${esc(shiftLabel(p))}</span>`:''}<button class="link" data-rel="${esc(p.id)}|${esc(claimKey(p.name))}">Release name</button> <button class="link bad" data-rm="${esc(p.id)}">Remove and delete data</button><div class="sub">${esc(p.email||'No email')} · ${esc(bldsOf(p))}</div></div></div>`).join(''):'<div class="empty">Nobody has signed in yet.</div>';
+ $('adm-on').innerHTML=(on.length?on.map(p=>`<div class="row">${avHTML(p)}<div><b>${esc(p.name)}</b><div class="sub">${esc(bldsOf(p))} · since ${tm(p.shiftStart)}</div></div><span class="t" data-since="${p.shiftStart}">${hms(Date.now()-p.shiftStart)}</span><button class="link bad" data-endsh="${esc(p.id)}">End shift</button></div>`).join(''):'<div class="empty">Nobody is on shift right now.</div>')+(ppl.length>on.length?`<div class="note">Not on shift: ${ppl.filter(p=>!p.onShift).map(p=>esc(p.name)).join(', ')}</div>`:'');
  const chip=(a,k,l,on)=>`<button class="chip${on?' sel':''}" data-${a}="${esc(k)}" aria-pressed="${on}">${esc(l)}</button>`;
  $('adm-p').innerHTML=chip('af','','Everyone',af==='')+ppl.map(p=>chip('af',p.id,p.name,af===p.id)).join('');
  $('adm-t').innerHTML=[['all','All'],['submit','Submitted work'],['report','Reports'],['shift','Shifts']].map(([k,l])=>chip('at',k,l,at===k)).join('');
@@ -704,11 +725,14 @@ function ensureSubs(){Object.keys(people).slice(0,20).forEach(id=>{if(subsOn[id]
 
 /* ---- shell ---- */
 function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','sup','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
-function renderAll(){if(!me||!me.ok)return;$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();$('who').hidden=false;$('who').innerHTML='<span class="av">'+esc(me.name.trim().charAt(0).toUpperCase())+'</span><span>'+esc(me.name)+'</span>';shiftBar();
- if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='sup')supView();if(view==='report')repList();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
+function renderAll(){if(!me||!me.ok)return;$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();supTrackStart();$('who').hidden=false;$('who').innerHTML=avHTML(me)+'<span>'+esc(me.name)+'</span>';shiftBar();
+ if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='sup')supView();if(view==='report')repList();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')paRender();if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
 function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
  $('who').onclick=()=>{$('pn').value=me.name;show('prof')};
  $('pc').onclick=()=>show('site');
+ $('pcam').onclick=()=>$('pf1').click();$('pgal').onclick=()=>$('pf2').click();
+ $('pf1').onchange=e=>{setPic(e.target.files[0]);e.target.value=''};$('pf2').onchange=e=>{setPic(e.target.files[0]);e.target.value=''};
+ $('prm').onclick=async()=>{try{await myRef.update({pic:null})}catch(x){}paRender()};
  $('po').onclick=async()=>{if(me&&me.onShift){$('pe').textContent='End your shift before you sign out.';return}try{await myRef.update({ok:false})}catch(e){$('pe').textContent='Could not sign out. Try again.'}};
 
  $('ps').onclick=async()=>{const n=$('pn').value.trim();if(n.length<2){$('pe').textContent='Enter your name (at least 2 letters).';return}$('pe').textContent='';try{await myRef.update({name:n});show('site')}catch(e){$('pe').textContent='Could not save. Try again.'}};
