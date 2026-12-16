@@ -230,7 +230,7 @@ header .sub{color:rgba(255,255,255,.88)}
 <div id="gate" class="card" style="margin-top:14px"><p>Connecting…</p></div>
 <div id="appv" hidden>
  <div id="shift"></div>
- <style>.banner.due{background:var(--tint);border:1px solid var(--accent)}.task em.ok{color:var(--ok);border-color:var(--ok)}.task em.np{color:var(--warn);border-color:var(--warn)}.note.warn{color:var(--warn)}</style>
+ <style>.banner.due{background:var(--tint);border:1px solid var(--accent)}.task em.ok{color:var(--ok);border-color:var(--ok)}.task em.np{color:var(--warn);border-color:var(--warn)}.note.warn{color:var(--warn)}#bdgk{min-width:10px;height:10px;padding:0;top:6px;left:calc(50% + 8px)}</style>
  <div id="dueb" class="banner due" role="status" hidden></div>
  <div id="ro" class="banner" hidden>Your changes may not be saving. Check your internet and reload.</div>
  <section id="v-site">
@@ -734,7 +734,7 @@ function untickT(ts){if(!ticksReady||!canW)return;const ids=[],gone=new Set();
 /* monthly reminder */
 function dueList(){const out=[];if(!ticksReady||!me)return out;const bl=new Set(myBlds()),today=new Date();
  flat.forEach(t=>{if(t.tab==='monthly'&&bl.has(t.gi)&&due(t,today)){const s=ticks[keyFor(t,today)];if(!(s&&s.has(t.i)))out.push(t)}});return out}
-function dueRender(){const b=$('dueb'),k=$('bdgk');if(!b)return;const L=dueList();if(k){k.hidden=!L.length;k.textContent=L.length>99?'99+':L.length}
+function dueRender(){const b=$('dueb'),k=$('bdgk');if(!b)return;const L=dueList();if(k){k.hidden=!L.length;k.textContent=''}
  let dis='';try{dis=localStorage.getItem('dd_'+uid)||''}catch(e){}const td=fmt(new Date());
  if(!L.length||dis===td){b.hidden=true;return}
  const by={};L.forEach(t=>{by[t.gi]=(by[t.gi]||0)+1});const gs=Object.keys(by);

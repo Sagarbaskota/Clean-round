@@ -1,5 +1,5 @@
 /* Network first with a short timeout (weak signal), cache as fallback. Firebase SDK and fonts are cached so the app can open offline. */
-const K='clean-round-v10';
+const K='clean-round-v11';
 const EXT=/^https:\/\/(www\.gstatic\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==K).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
