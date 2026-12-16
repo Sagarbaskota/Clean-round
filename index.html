@@ -734,7 +734,7 @@ function untickT(ts){if(!ticksReady||!canW)return;const ids=[],gone=new Set();
 /* monthly reminder */
 function dueList(){const out=[];if(!ticksReady||!me)return out;const bl=new Set(myBlds()),today=new Date();
  flat.forEach(t=>{if(t.tab==='monthly'&&bl.has(t.gi)&&due(t,today)){const s=ticks[keyFor(t,today)];if(!(s&&s.has(t.i)))out.push(t)}});return out}
-function dueRender(){const b=$('dueb'),k=$('bdgk');if(!b)return;const L=dueList();if(k){k.hidden=!L.length;k.textContent=L.length>9?'9+':L.length}
+function dueRender(){const b=$('dueb'),k=$('bdgk');if(!b)return;const L=dueList();if(k){k.hidden=!L.length;k.textContent=L.length>99?'99+':L.length}
  let dis='';try{dis=localStorage.getItem('dd_'+uid)||''}catch(e){}const td=fmt(new Date());
  if(!L.length||dis===td){b.hidden=true;return}
  const by={};L.forEach(t=>{by[t.gi]=(by[t.gi]||0)+1});const gs=Object.keys(by);
