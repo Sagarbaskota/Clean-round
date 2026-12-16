@@ -230,6 +230,8 @@ header .sub{color:rgba(255,255,255,.88)}
 <div id="gate" class="card" style="margin-top:14px"><p>Connecting…</p></div>
 <div id="appv" hidden>
  <div id="shift"></div>
+ <style>.banner.due{background:var(--tint);border:1px solid var(--accent)}.task em.ok{color:var(--ok);border-color:var(--ok)}.task em.np{color:var(--warn);border-color:var(--warn)}.note.warn{color:var(--warn)}</style>
+ <div id="dueb" class="banner due" role="status" hidden></div>
  <div id="ro" class="banner" hidden>Your changes may not be saving. Check your internet and reload.</div>
  <section id="v-site">
   <div class="hello"><div class="sub" id="hdate"></div><h2 id="hello"></h2></div>
@@ -262,7 +264,8 @@ header .sub{color:rgba(255,255,255,.88)}
    <div class="note">Tick everyone who should get this report. You can tick more than one. The admin always sees every report.</div>
    <label class="f" for="rt">What happened?</label><textarea id="rt" placeholder="For example: door lock broken, bin overflowing, spill in lunchroom"></textarea>
    <div class="ctl"><button class="btn" id="cam">Take photo</button><button class="btn" id="gal">Choose photo</button></div>
-   <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rg" accept="image/*" multiple hidden>
+   <input type="file" id="tkf" accept="image/*" capture="environment" hidden>
+  <input type="file" id="rf" accept="image/*" capture="environment" hidden><input type="file" id="rg" accept="image/*" multiple hidden>
    <div class="thumbs" id="thumbs"></div><div class="note" id="pcount">Up to 4 photos. Take the same spot from different angles.</div>
    <div class="err" id="re" role="alert"></div>
    <div class="ctl"><button class="btn pri" id="send">Send report</button></div>
@@ -275,6 +278,7 @@ header .sub{color:rgba(255,255,255,.88)}
   <div class="card"><h2>My shifts</h2><div id="mine"></div></div>
  </section>
  <section id="v-admin" hidden>
+  <div id="proof-adm"></div>
   <div class="card" id="acc"></div>
   <div class="card" id="cc" hidden><h2>Crew code</h2><div class="sub">Cleaners type this once when they create their account. You can change it any time. People already inside stay inside.</div><label class="f" for="cc-in">Code</label><input type="text" id="cc-in" maxlength="40" autocomplete="off" autocapitalize="off"><div class="ctl"><button class="btn pri" id="cc-save">Save code</button></div><div class="note" id="cc-note" role="status"></div></div>
   <div class="card inv"><h2>Invite your crew</h2><div class="sub">Everyone opens the same link, makes an account with their own email, and types the crew code once. You do not add anyone by hand.</div>
@@ -297,6 +301,7 @@ header .sub{color:rgba(255,255,255,.88)}
    <div class="ctl"><button class="btn pri" id="chatsend">Send</button></div></div>
  </section>
  <section id="v-sup" hidden>
+  <div id="proof-sup"></div>
   <div class="card"><h2>On shift now</h2><div id="sup-on"></div></div>
   <div class="card"><h2>Reports</h2><div id="sup-rep"></div></div>
   <div class="card"><h2>Shifts</h2><div class="chips" id="sup-f" role="group" aria-label="Filter by shift"></div><div id="sup-list"></div></div>
@@ -314,7 +319,7 @@ header .sub{color:rgba(255,255,255,.88)}
  </section>
  <nav aria-label="Sections"><div class="in" role="tablist">
   <button role="tab" data-t="site"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1.5"/><path d="M14 9h5a1 1 0 0 1 1 1v11h-6M8 7h2M8 11h2M8 15h2"/></svg>Site</button>
-  <button role="tab" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></svg>Checklist</button>
+  <button role="tab" data-t="check"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></svg>Checklist<i class="badge" id="bdgk" hidden></i></button>
   <button role="tab" data-t="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>Reports<i class="badge" id="bdg" hidden></i></button>
   <button role="tab" data-t="team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button>
   <button role="tab" data-t="chat" id="chattab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<i class="badge" id="bdgc" hidden></i></button>
@@ -385,7 +390,7 @@ let ticksKey=null,ticksUnsub=null,subBad=null,logAll=[],dir=[],inboxItems=[],aut
 function setLog(){log=logAll.filter(x=>!me||x.name===me.name)}
 function subTicks(){const k=claimKey(me.name);if(k===ticksKey)return;ticksKey=k;if(ticksUnsub)ticksUnsub();ticks={};ticksReady=false;
  ticksCol=db.collection('data/users/'+uid+'/lists/'+k);
- ticksUnsub=ticksCol.onSnapshot(s=>{if(!ticksReady&&s.metadata.fromCache&&navigator.onLine)return;const n={};s.docs.forEach(d=>{const p=(d.data()||{}).p;if(p)for(const key in p)n[key]=new Set(p[key])});ticks=n;ticksReady=true;if(me&&me.ok)renderAll()},subBad||(()=>{}))}
+ ticksUnsub=ticksCol.onSnapshot(s=>{if(!ticksReady&&s.metadata.fromCache&&navigator.onLine)return;const n={};const hp={};s.docs.forEach(d=>{const x=d.data()||{},p=x.p;if(p)for(const key in p)n[key]=new Set(p[key]);if(x.ph)Object.assign(hp,x.ph)});ticks=n;tph=hp;ticksReady=true;if(me&&me.ok)renderAll()},subBad||(()=>{}))}
 let me=null,people={},log=[],ticks={},ticksReady=false,peopleReady=false,admin=false,allLogs={},subsOn={},af='',at='all',subArm=false;
 const YAW0=.18,ZOOM0=1.2;
 let zoom=ZOOM0,fx=1100,fy=780,sel=null,ctab='daily',view='site',yaw=YAW0,photo=null,photos=[],endArm=false,gateKind='';
@@ -407,7 +412,8 @@ const dt=ms=>new Date(ms).toLocaleDateString('en-AU',{weekday:'short',day:'numer
 const chains={};
 function setTick(t,on){const key=keyFor(t,day);const s=ticks[key]||(ticks[key]=new Set());on?s.add(t.i):s.delete(t.i);return docOf(key)}
 function persist(ids){[...new Set(ids)].forEach(id=>{chains[id]=(chains[id]||Promise.resolve()).then(async()=>{const p={};for(const k in ticks){if(docOf(k)===id&&ticks[k].size)p[k]=[...ticks[k]].sort((a,b)=>a-b)}
- try{await ticksCol.doc(id).set({p});say('Saved.')}catch(e){say('Could not save. Check your connection and tick again.',true)}})})}
+ const q={};for(const k in tph){const c=k.lastIndexOf(':'),kk=k.slice(0,c),ii=+k.slice(c+1);if(docOf(kk)===id&&ticks[kk]&&ticks[kk].has(ii))q[k]=tph[k]}
+ try{await ticksCol.doc(id).set({p,ph:q});say('Saved.')}catch(e){say('Could not save. Check your connection and tick again.',true)}})})}
 
 /* ---- gate ---- */
 function gate(kind,html){if(gateKind===kind&&kind!=='load')return;gateKind=kind;$('gate').innerHTML=html;$('gate').hidden=!html;$('appv').hidden=!!html;if(html)$('who').hidden=true}
@@ -540,13 +546,13 @@ function detail(){const el=$('detail');
  let h=myBlds().length>1?`<div class="chips scroll" style="margin:0 0 12px">${myBlds().map(chipH).join('')}</div>`:'';
  h+=`<div class="dhead"><h2>${esc(NAMES[sel])}</h2><span class="pill">${st.n?st.k+' of '+st.n+' daily done':'No daily tasks today'}</span></div><div class="bar"><i style="width:${st.n?100*st.k/st.n:0}%"></i></div>`;
  if(!flat.some(t=>inTab(t,ctab)))ctab=flat.some(t=>inTab(t,'daily'))?'daily':(TABS.map(x=>x[0]).find(k=>flat.some(t=>inTab(t,k)))||'daily');
- h+='<div class="tabs" role="tablist">'+TABS.map(([k,l])=>{const c=flat.filter(t=>inTab(t,k)).length;if(!c)return'';const r=rem(k);return `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===ctab}">${l}</button>`}).join('')+'</div>';
+ h+='<div class="tabs" role="tablist">'+TABS.map(([k,l])=>{const c=flat.filter(t=>inTab(t,k)).length;if(!c)return'';const r=rem(k);return `<button class="tab" role="tab" data-tab="${k}" aria-selected="${k===ctab}">${l}${k==='monthly'&&r?' ('+r+')':''}</button>`}).join('')+'</div>';
  const sample=flat.find(t=>t.gi===sel&&t.tab===ctab);
  if(sample&&ctab!=='longer')h+=`<div class="period">${esc(periodLabel(sample,day))}</div>`;
- let any=false;
+ h+=photoNote();let any=false;
  g.sections.forEach((s,si)=>{const ts=s.tasks.filter(t=>t.tab===ctab&&due(t,day));if(!ts.length)return;any=true;const all=ts.every(isDone);
   h+=`<div class="sec"><div class="sechead"><h3>${esc(tidy(s.name))}</h3><button class="link" data-all="${si}">${all?'Untick all':'Tick all'}</button></div>`;
-  ts.forEach(t=>{const d=isDone(t);h+=`<label class="task${d?' done':''}"><input type="checkbox" data-i="${t.i}" ${d?'checked':''} ${ticksReady&&canW?'':'disabled'}><span>${esc(t.t)}</span>${ctab==='longer'?`<em>${esc(t.f)} · ${esc(periodLabel(t,day))}</em>`:(t.f!=='Daily'&&ctab==='daily'?`<em>${esc(t.f)}</em>`:'')}</label>`});h+='</div>'});
+  ts.forEach(t=>{const d=isDone(t);h+=`<label class="task${d?' done':''}"><input type="checkbox" data-i="${t.i}" ${d?'checked':''} ${ticksReady&&canW?'':'disabled'}><span>${esc(t.t)}</span>${phTag(t)}${ctab==='longer'?`<em>${esc(t.f)} · ${esc(periodLabel(t,day))}</em>`:(t.f!=='Daily'&&ctab==='daily'?`<em>${esc(t.f)}</em>`:'')}</label>`});h+='</div>'});
  if(!any)h+='<div class="empty">No tasks due on this day.</div>';
  else if(ctab==='daily'){const k=flat.filter(t=>t.gi===sel&&t.tab==='daily'&&!due(t,day)).length;if(k)h+=`<div class="note">${k} more task${k>1?'s':''} for this building ${k>1?'are':'is'} not due on this day.</div>`}
  h+='<div class="ctl"><button class="btn" id="rep">Report a problem here</button></div>';
@@ -554,9 +560,10 @@ function detail(){const el=$('detail');
  el.innerHTML=h;
  el.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ctab=b.dataset.tab;detail()});
  el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>pick(+b.dataset.g));
- el.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{const t=flat[+c.dataset.i];persist([setTick(t,c.checked)]);renderAll()});
- el.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{if(!ticksReady||!canW)return;const ts=g.sections[+b.dataset.all].tasks.filter(t=>t.tab===ctab&&due(t,day)),on=!ts.every(isDone);persist(ts.map(t=>setTick(t,on)));renderAll()});
+ el.querySelectorAll('input[data-i]').forEach(c=>c.onchange=()=>{const t=flat[+c.dataset.i];if(!c.checked){untickT([t]);return}c.checked=false;tickT([t])});
+ el.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{if(!ticksReady||!canW)return;const ts=g.sections[+b.dataset.all].tasks.filter(t=>t.tab===ctab&&due(t,day)),on=!ts.every(isDone);if(on)tickT(ts.filter(t=>!isDone(t)),true);else untickT(ts)});
  $('rep').onclick=()=>{$('rb').value=String(sel);show('report')};
+ if($('nph'))$('nph').onclick=()=>{noPhoto=!noPhoto;detail()};
  if($('subm'))$('subm').onclick=()=>{if(!subArm){subArm=true;detail();setTimeout(()=>{if(subArm){subArm=false;detail()}},4000);return}subArm=false;doSubmit()};
  if(keep){const e=el.querySelector(`input[data-i="${keep}"]`);if(e)e.focus()}
  $('day').value=fmt(day)}
@@ -578,14 +585,14 @@ function toast(m){if(view==='check')say(m,true);else alert_(m)}
 function alert_(m){const b=document.createElement('div');b.className='banner';b.setAttribute('role','alert');b.textContent=m;$('shift').after(b);setTimeout(()=>b.remove(),5000)}
 
 /* ---- submit ---- */
-function buildSummary(){const m=myBlds().length?myBlds():(sel!=null?[sel]:[]);return m.map(gi=>{const done=[],missed=[];flat.forEach(t=>{if(t.gi!==gi||!due(t,day))return;if(isDone(t))done.push(t.i);else if(t.tab==='daily')missed.push(t.i)});return{g:gi,done,missed}})}
+function buildSummary(){const m=myBlds().length?myBlds():(sel!=null?[sel]:[]);return m.map(gi=>{const done=[],missed=[];let ph=0;flat.forEach(t=>{if(t.gi!==gi||!due(t,day))return;if(isDone(t)){done.push(t.i);const pv=tph[keyFor(t,day)+':'+t.i];if(pv&&pv[0]==='p')ph++}else if(t.tab==='daily')missed.push(t.i)});return{g:gi,done,missed,ph}})}
 async function doSubmit(){const now=Date.now();$('subm').disabled=true;
  try{await logCol().doc(rid('u')).set({type:'submit',uid,name:me.name,ts:now,date:fmt(day),shiftStart:me.onShift?me.shiftStart:null,shiftEnd:me.onShift?now:null,sum:buildSummary()});
   if(me.onShift)await finishShift(now);
-  const dk='d'+fmt(day);if(ticks[dk]){const id=docOf(dk);delete ticks[dk];persist([id]);await chains[id]}
+  const dk='d'+fmt(day);for(const k in tph)if(k.startsWith(dk+':'))delete tph[k];if(ticks[dk]){const id=docOf(dk);delete ticks[dk];persist([id]);await chains[id]}
   say('Submitted. Your checklist is clear for the next shift.');renderAll()}
  catch(e){say('Could not submit. Check your connection and try again.',true);detail()}}
-const sumLine=s=>{const d=s.sum.reduce((a,x)=>a+x.done.length,0),m=s.sum.reduce((a,x)=>a+x.missed.length,0);return d+' done'+(m?', '+m+' not done':'')};
+const sumLine=s=>{const d=s.sum.reduce((a,x)=>a+x.done.length,0),m=s.sum.reduce((a,x)=>a+x.missed.length,0);const pc=s.sum.reduce((a,x)=>a+(x.ph||0),0);return d+' done'+(pc?', '+pc+' photos':'')+(m?', '+m+' not done':'')};
 
 /* ---- history (own) ---- */
 function history(){const su=log.filter(x=>x.type==='submit'),sh=myShifts();
@@ -708,6 +715,49 @@ function chatView(){const el=$('chatlist');if(!el)return;let day='';
 async function chatSend(){const t=$('chatin').value.trim();if(!t){$('chate').textContent='Write a message first.';return}
  $('chatsend').disabled=true;try{await db.collection('chat').doc(rid('m')).set({uid,name:me.name,text:t,ts:Date.now()});$('chatin').value=''}catch(e){$('chate').textContent='Could not send. Check your internet and try again.'}$('chatsend').disabled=false}
 async function chatClick(e){const b=e.target.closest('[data-cdel]');if(!b)return;if(!arm(b))return;b.disabled=true;try{await db.doc('chat/'+b.dataset.cdel).delete()}catch(x){b.disabled=false}}
+let tph={},pend=null,noPhoto=false,proofRows=[],proofUnsub=null,proofBld='all',proofSig={},pruned=false,proofMsg='';
+const phTag=t=>{if(!isDone(t))return'';const p=tph[keyFor(t,day)+':'+t.i];return p?(p[0]==='p'?'<em class="ok">Photo saved</em>':'<em class="np">No photo</em>'):''};
+const photoNote=()=>noPhoto?'<div class="note warn">Photo proof is off. Ticks are saved as "No photo" and your supervisor can see that. <button class="link" id="nph">Turn photo proof on</button></div>':'<div class="note">Tap a task, take a photo, and it ticks. <button class="link" id="nph">Cannot take a photo right now?</button></div>';
+function shrinkTo(file,max,lim){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('read'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('img'));im.onload=()=>{let m=max,d;for(let n=0;n<6;n++){const s=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.6;d=c.toDataURL('image/jpeg',q);while(d.length>lim&&q>.35){q-=.07;d=c.toDataURL('image/jpeg',q)}if(d.length<=lim)return res(d);m=Math.round(m*.8)}rej(new Error('big'))};im.src=r.result};r.readAsDataURL(file)})}
+function tickT(ts,shared){if(!ticksReady||!canW||!ts.length)return;if(noPhoto){commitTicks(ts,null);return}pend={ts,shared:!!shared};const f=$('tkf');f.value='';f.click()}
+async function tkChosen(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!pend)return;const p=pend;pend=null;say('Saving photo...');
+ try{const d=await shrinkTo(f,800,65000);await commitTicks(p.ts,d)}catch(err){say('Could not use that photo. Take it again.',true)}}
+async function commitTicks(ts,d){const dayD=new Date(day),pid=rid(d?'p':'n'),now=Date.now(),t0=ts[0];
+ try{if(d)await db.collection('tphotos').doc(pid).set({uid,d,ts:now});
+  await db.collection('tproofs').doc(pid).set({uid,name:me.name,bld:t0.gi,bname:NAMES[t0.gi],ts:now,date:fmt(dayD),hasPhoto:!!d,tasks:ts.map(t=>({i:t.i,t:String(t.t).slice(0,110),f:t.f}))});
+  const ids=ts.map(t=>{const k=keyFor(t,dayD),s=ticks[k]||(ticks[k]=new Set());s.add(t.i);tph[k+':'+t.i]=pid;return docOf(k)});
+  persist(ids);renderAll()}catch(e){say('Could not save. Check your connection and try again.',true)}}
+function untickT(ts){if(!ticksReady||!canW)return;const ids=[],gone=new Set();
+ ts.forEach(t=>{const k=keyFor(t,day);if(ticks[k])ticks[k].delete(t.i);const pk=k+':'+t.i,pid=tph[pk];delete tph[pk];if(pid)gone.add(pid);ids.push(docOf(k))});
+ gone.forEach(pid=>{if(!Object.values(tph).includes(pid)){db.doc('tphotos/'+pid).delete().catch(()=>{});db.doc('tproofs/'+pid).delete().catch(()=>{})}});
+ persist(ids);renderAll()}
+/* monthly reminder */
+function dueList(){const out=[];if(!ticksReady||!me)return out;const bl=new Set(myBlds()),today=new Date();
+ flat.forEach(t=>{if(t.tab==='monthly'&&bl.has(t.gi)&&due(t,today)){const s=ticks[keyFor(t,today)];if(!(s&&s.has(t.i)))out.push(t)}});return out}
+function dueRender(){const b=$('dueb'),k=$('bdgk');if(!b)return;const L=dueList();if(k){k.hidden=!L.length;k.textContent=L.length>9?'9+':L.length}
+ let dis='';try{dis=localStorage.getItem('dd_'+uid)||''}catch(e){}const td=fmt(new Date());
+ if(!L.length||dis===td){b.hidden=true;return}
+ const by={};L.forEach(t=>{by[t.gi]=(by[t.gi]||0)+1});const gs=Object.keys(by);
+ b.hidden=false;b.innerHTML='<b>Monthly tasks are due.</b> '+gs.map(g=>esc(NAMES[g])+' ('+by[g]+')').join(', ')+'. <button class="link" id="dueo">Open</button> <button class="link" id="dued">Hide for today</button>';
+ $('dueo').onclick=()=>{sel=+gs[0];ctab='monthly';show('check')};$('dued').onclick=()=>{try{localStorage.setItem('dd_'+uid,td)}catch(e){}b.hidden=true}}
+/* each person clears their own task photos older than 30 days, at most once a day */
+async function pruneStart(){if(pruned||!uid||!db||!ticksReady)return;pruned=true;let last='';try{last=localStorage.getItem('pr_'+uid)||''}catch(e){}const td=fmt(new Date());if(last===td)return;
+ try{const cut=Date.now()-30*864e5,sn=await db.collection('tproofs').where('uid','==',uid).limit(60).get();
+  for(const d of sn.docs){const x=d.data();if(x.ts<cut){try{await db.doc('tphotos/'+d.id).delete()}catch(e){}try{await db.doc('tproofs/'+d.id).delete()}catch(e){}}}
+  try{localStorage.setItem('pr_'+uid,td)}catch(e){}}catch(e){}}
+/* supervisor and admin: task photos */
+function proofStart(){if(proofUnsub||!db||!me||!(adminOn()||window.__isSup))return;
+ try{proofUnsub=db.collection('tproofs').orderBy('ts','desc').limit(150).onSnapshot(sn=>{proofRows=sn.docs.map(d=>({id:d.id,...d.data()}));proofSig={};proofRender()},()=>{})}catch(e){}}
+function proofHTML(pfx){const opts='<option value="all">All buildings</option>'+NAMES.map((n,i)=>`<option value="${i}"${String(proofBld)===String(i)?' selected':''}>${esc(n)}</option>`).join('');
+ const rows=proofRows.filter(r=>proofBld==='all'||String(r.bld)===String(proofBld));
+ const list=rows.length?rows.slice(0,60).map(r=>{const ts=r.tasks||[],nm=ts.slice(0,3).map(x=>esc(x.t)).join('; ')+(ts.length>3?' and '+(ts.length-3)+' more':'');
+  return `<div class="msg"><div class="mh"><b>${esc(r.name||'')}</b><span>${esc(r.bname||'')}</span><span class="tt">${esc(dt(r.ts))} ${tm(r.ts)}</span></div><div class="mt">${nm}</div>${r.hasPhoto?`<button class="link" data-pp="${esc(r.id)}">Show photo</button><div class="phbox"></div>`:'<div class="note warn">Ticked without a photo.</div>'}</div>`}).join(''):'<div class="empty">No task photos yet.</div>';
+ return `<div class="card"><h2>Task photos</h2><div class="note">Photo proof from ticked tasks, newest first. Kept for 30 days.</div><label class="f" for="${pfx}-b">Building</label><select id="${pfx}-b">${opts}</select><div class="chatbox" style="max-height:none">${list}</div>${pfx==='pfa'?'<div class="ctl"><button class="btn" id="pfa-c">Delete photos older than 30 days</button></div><div class="note" id="pfa-m">'+esc(proofMsg)+'</div>':''}</div>`}
+function proofRender(){[['proof-sup','pfs','sup'],['proof-adm','pfa','admin']].forEach(([id,pfx,v])=>{const el=$(id);if(!el||view!==v)return;
+  const sig=proofBld+'|'+proofRows.map(r=>r.id).join(',');if(proofSig[pfx]===sig&&el.firstChild)return;proofSig[pfx]=sig;el.innerHTML=proofHTML(pfx);
+  el.querySelector('select').onchange=e=>{proofBld=e.target.value;proofSig={};proofRender()};
+  el.onclick=async e=>{const b=e.target.closest('[data-pp]');if(b){b.disabled=true;try{const sn=await db.doc('tphotos/'+b.dataset.pp).get(),d=sn.exists&&sn.data().d;if(typeof d==='string'&&d.startsWith('data:image/jpeg;base64,')){const im=document.createElement('img');im.src=d;im.alt='Task photo';b.nextElementSibling.appendChild(im);b.remove()}else{b.textContent='Photo not found'}}catch(x){b.disabled=false;b.textContent='Could not load. Try again.'}return}
+   const c=e.target.closest('#pfa-c');if(c){if(!arm(c))return;c.disabled=true;const m=$('pfa-m');try{const cut=Date.now()-30*864e5,sn=await db.collection('tproofs').where('ts','<',cut).limit(100).get();let n=0;for(const d of sn.docs){try{await db.doc('tphotos/'+d.id).delete()}catch(x){}try{await db.doc('tproofs/'+d.id).delete();n++}catch(x){}}proofMsg=n?'Deleted '+n+'. Run again if there are more.':'Nothing older than 30 days.'}catch(x){proofMsg='Could not delete. Try again.'}c.disabled=false;if($('pfa-m'))$('pfa-m').textContent=proofMsg}}})}
 function supStart(){if(supUnsub||!window.__isSup)return;
  try{supUnsub=db.collection('shifts').orderBy('ts','desc').limit(300).onSnapshot(s=>{supRows=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
  try{supRepUnsub=db.collection('supreports').orderBy('ts','desc').limit(60).onSnapshot(s=>{supReps=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='sup')supView()},()=>{})}catch(e){}
@@ -764,11 +814,12 @@ function ensureSubs(){Object.keys(people).slice(0,20).forEach(id=>{if(subsOn[id]
 
 /* ---- shell ---- */
 function show(v){if(walking)endWalk(false);view=v;if(v==='report'&&sel!=null)$('rb').value=String(sel);['site','check','report','team','chat','sup','admin','prof'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v));renderAll();window.scrollTo({top:0})}
-function renderAll(){if(!me||!me.ok)return;chatStart();$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();supTrackStart();$('who').hidden=false;$('who').innerHTML=avHTML(me)+'<span>'+esc(me.name)+'</span>';shiftBar();
+function renderAll(){if(!me||!me.ok)return;chatStart();dueRender();pruneStart();proofStart();proofRender();$('admtab').hidden=!adminOn();$('suptab').hidden=!(window.__isSup&&!adminOn());if(view==='admin'&&!adminOn())view='site';if(view==='sup'&&$('suptab').hidden)view='site';if(!$('suptab').hidden)supStart();supTrackStart();$('who').hidden=false;$('who').innerHTML=avHTML(me)+'<span>'+esc(me.name)+'</span>';shiftBar();
  if(view==='site'){hello();build3d();chips()}if(view==='check')detail();if(view==='team')history();if(view==='admin')adminView();if(view==='sup')supView();if(view==='chat')chatView();if(view==='report')repList();chatBadge();{const n=inboxItems.filter(x=>!x.done).length;$('bdg').hidden=!n;$('bdg').textContent=n>9?'9+':n}if(view==='prof')paRender();if(view==='prof')$('pb').textContent=myBlds().length?'Your buildings: '+myBlds().map(g=>NAMES[g]).join(', ')+'.':'No buildings are set for you yet. Pick one on the Site tab.'}
 function wire(){document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
  $('who').onclick=()=>{$('pn').value=me.name;show('prof')};
  $('pc').onclick=()=>show('site');
+ $('tkf').onchange=tkChosen;
  $('chatsend').onclick=chatSend;$('chatlist').addEventListener('click',chatClick);$('chatin').oninput=()=>{$('chate').textContent=''};
  $('pcam').onclick=()=>$('pf1').click();$('pgal').onclick=()=>$('pf2').click();
  $('pf1').onchange=e=>{setPic(e.target.files[0]);e.target.value=''};$('pf2').onchange=e=>{setPic(e.target.files[0]);e.target.value=''};
